@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI人格深度测试 - 200题专业版</title>
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .progress-container {
+            background-color: #e0e0e0;
+            height: 10px;
+            width: 100%;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .section {
+            padding: 30px;
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2575fc;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .question-container {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .option {
+            flex: 1;
+            min-width: 120px;
+            margin: 5px;
+            padding: 12px 15px;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .option.selected {
+            background-color: #2575fc;
+            color: white;
+            border-color: #2575fc;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-prev {
+            background: linear-gradient(135deg, #757575 0%, #9e9e9e 100%);
+        }
+
+        .result-container {
+            padding: 20px;
+        }
+
+        .personality-type {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .type-acronym {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .type-name {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .type-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .analysis-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+        }
+
+        .analysis-title {
+            font-size: 1.5rem;
+            color: #2575fc;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e0e0f0;
+            padding-bottom: 8px;
+        }
+
+        .dimension {
+            margin-bottom: 20px;
+        }
+
+        .dimension-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .dimension-bar {
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .dimension-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+
+        .dimension-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .dimension-analysis {
+            margin-top: 10px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 4px solid #2575fc;
+        }
+
+        .recommendation {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .rec-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #2575fc;
+        }
+
+        .rec-content h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .rec-content p {
+            color: #666;
+        }
+
+        .trait-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .trait-item {
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #2575fc;
+        }
+
+        .trait-positive {
+            border-left-color: #4CAF50;
+        }
+
+        .trait-negative {
+            border-left-color: #f44336;
+        }
+
+        .restart-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .welcome-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #2575fc;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #555;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 200px;
+            margin: 10px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #2575fc;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .options {
+                flex-direction: column;
+            }
+            
+            .option {
+                margin: 5px 0;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            
+            .features {
+                flex-direction: column;
+            }
+            
+            .trait-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MBTI人格深度测试</h1>
+            <p class="subtitle">探索真实的自己，发现潜在优势 - 200题专业版</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <!-- 欢迎页 -->
+        <div class="section active" id="welcome">
+            <div class="welcome-section">
+                <h2>欢迎参加MBTI人格测试</h2>
+                <p>本测试包含200道精心设计的题目，将从不同角度探索您的性格特质、思维方式和行为偏好。</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">📝</div>
+                        <h3>90道基础题</h3>
+                        <p>评估您的核心人格特质</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">💭</div>
+                        <h3>60道认同感题</h3>
+                        <p>探索您的情感共鸣与价值观</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🌍</div>
+                        <h3>50道场景题</h3>
+                        <p>了解您在特定情境下的反应</p>
+                    </div>
+                </div>
+                
+                <p>完成测试后，您将获得详细的性格分析报告，包括职业建议、恋爱建议和个人发展指导。</p>
+                <button class="btn" id="startTest">开始测试</button>
+            </div>
+        </div>
+        
+        <!-- 第一部分：基础题 -->
+        <div class="section" id="section1">
+            <h2 class="section-title">第一部分：基础人格特质评估 (1-90题)</h2>
+            <div id="questions1"></div>
+            <div class="btn-container">
+                <button class="btn btn-prev" id="prev1" disabled>上一部分</button>
+                <button class="btn" id="next1">下一部分</button>
+            </div>
+        </div>
+        
+        <!-- 第二部分：认同感题 -->
+        <div class="section" id="section2">
+            <h2 class="section-title">第二部分：认同感与价值观评估 (91-150题)</h2>
+            <div id="questions2"></div>
+            <div class="btn-container">
+                <button class="btn btn-prev" id="prev2">上一部分</button>
+                <button class="btn" id="next2">下一部分</button>
+            </div>
+        </div>
+        
+        <!-- 第三部分：场景题 -->
+        <div class="section" id="section3">
+            <h2 class="section-title">第三部分：情境反应评估 (151-200题)</h2>
+            <div id="questions3"></div>
+            <div class="btn-container">
+                <button class="btn btn-prev" id="prev3">上一部分</button>
+                <button class="btn" id="submitTest">查看结果</button>
+            </div>
+        </div>
+        
+        <!-- 结果页 -->
+        <div class="section" id="results">
+            <div class="result-container">
+                <div class="personality-type" id="typeResult">
+                    <!-- 结果将动态生成 -->
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">人格维度分析</h3>
+                    <div id="dimensionAnalysis">
+                        <!-- 维度分析将动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">性格特质深度分析</h3>
+                    <div id="personalityAnalysis">
+                        <!-- 性格分析将动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">职业建议</h3>
+                    <div id="careerRecommendations">
+                        <!-- 职业建议将动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">恋爱与人际关系建议</h3>
+                    <div id="relationshipRecommendations">
+                        <!-- 恋爱建议将动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="analysis-section">
+                    <h3 class="analysis-title">个人发展建议</h3>
+                    <div id="developmentRecommendations">
+                        <!-- 发展建议将动态生成 -->
+                    </div>
+                </div>
+                
+                <button class="restart-btn" id="restartTest">重新测试</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 题目数据 - 第一部分：90道基础题 
+        const basicQuestions = [
+            { question: "1. 当你遇到问题需要解决时，你更倾向于：", options: ["独自思考，自己找出解决方案", "与他人讨论，寻求别人的意见", "查找相关资料，寻找现有的解决方案", "放弃问题，寻找其他更感兴趣的事情"] },
+            { question: "2. 你在社交场合中更愿意：", options: ["与新朋友聊天，主动参与各种活动", "与熟悉的朋友在一起，享受宁静的时光", "观察周围的人，避免主动交流", "帮助组织活动，吸引别人参与"] },
+            { question: "3. 当你在学习或工作时，更倾向于：", options: ["制定详细的计划，按照计划进行", "优先处理紧急事项，其他事情顺其自然", "随时调整计划，以适应变化", "专注于当下任务，不考虑其他事情"] },
+            { question: "4. 在面对困难时，你更倾向于：", options: ["乐观面对，相信困难是暂时的", "保持冷静，分析问题的根本原因", "悲观消极，认为自己无法克服困难", "寻求他人帮助，依靠他人的力量"] },
+            { question: "5. 在以下哪种情况下，你更容易感到满足？", options: ["完成一项困难的任务", "与他人建立深厚的友谊", "获得别人的认可和赞赏", "享受宁静的独处时光"] },
+            { question: "6. 你更被认为是：", options: ["理性而客观的人", "感性而体贴的人", "实际而务实的人", "富有想象力的人"] },
+            { question: "7. 处理问题时，你倾向于：", options: ["按既定程序和步骤解决", "寻找创新和独特的解决方案", "咨询他人的意见和建议", "凭直觉和灵感处理"] },
+            { question: "8. 在团队中，你通常：", options: ["担任领导角色，组织大家", "支持他人，促进和谐", "提出创意和新的想法", "关注细节，确保质量"] },
+            { question: "9. 你更看重：", options: ["效率和结果", "人际关系和和谐", "创新和可能性", "稳定和安全"] },
+            { question: "10. 当面对压力时，你通常：", options: ["与他人交流寻求支持", "独自思考和分析问题", "通过行动来缓解压力", "逃避或转移注意力"] },
+            { question: "11. 你更倾向于相信：", options: ["经过验证的事实和数据", "直觉和内在感受", "权威和专家的意见", "个人经验和观察"] },
+            { question: "12. 在规划旅行时，你更喜欢：", options: ["详细的行程和预订", "大致方向，灵活调整", "冒险和未知的体验", "舒适和熟悉的安排"] },
+            { question: "13. 你更愿意被描述为：", options: ["果断和坚定", "随和和包容", "有创造力和想象力", "可靠和务实"] },
+            { question: "14. 当与人争论时，你更注重：", options: ["事实和逻辑", "关系和感受", "原则和价值观", "实际结果和影响"] },
+            { question: "15. 你更喜欢的朋友类型是：", options: ["有趣和富有冒险精神的", "可靠和值得信赖的", "聪明和善于思考的", "体贴和善解人意的"] },
+            { question: "16. 在空闲时间，你通常：", options: ["参加社交活动或聚会", "独自阅读或思考", "进行创造性的活动", "处理实际事务或整理"] },
+            { question: "17. 当面对新环境时，你通常：", options: ["感到兴奋和好奇", "感到谨慎和观察", "迅速适应并采取行动", "需要时间慢慢适应"] },
+            { question: "18. 你更倾向于认为：", options: ["事情应该按照规则进行", "规则可以根据情况调整", "重要的是人的感受", "重要的是效率和结果"] },
+            { question: "19. 在做决定时，你更注重：", options: ["长远影响和可能性", "当前实际情况", "对他人的影响", "个人目标和利益"] },
+            { question: "20. 你更喜欢的工作环境是：", options: ["结构清晰、目标明确", "灵活自主、充满变化", "和谐友好、互相支持", "安静独立、少受干扰"] },
+            { question: "21. 当解决问题时，你更倾向于：", options: ["分析数据找出最佳方案", "咨询他人获取不同观点", "凭直觉选择方向", "参考以往的成功经验"] },
+            { question: "22. 你更被认为是：", options: ["外向和热情的", "内向和深思的", "务实和落地的", "理想和远见的"] },
+            { question: "23. 在社交活动中，你通常：", options: ["是最后一个离开的人", "提前离开或感到疲倦", "与少数人深入交流", "与很多人简短交谈"] },
+            { question: "24. 你更看重：", options: ["诚实和直率", "体贴和周到", "创新和进步", "稳定和延续"] },
+            { question: "25. 当学习新知识时，你更喜欢：", options: ["系统的课程和教材", "实践和体验式学习", "讨论和辩论", "独自研究和探索"] },
+            { question: "26. 你更倾向于：", options: ["快速做出决定", "收集更多信息再决定", "考虑他人的意见", "相信自己的直觉"] },
+            { question: "27. 在团队项目中，你通常：", options: ["确保任务按时完成", "提出新的想法和改进", "促进团队合作", "处理细节和质量控制"] },
+            { question: "28. 当面对冲突时，你更倾向于：", options: ["直接面对和解决", "避免或缓和冲突", "寻求妥协方案", "坚持自己的立场"] },
+            { question: "29. 你更愿意被描述为：", options: ["有组织和条理的", "灵活和适应的", "有同情心和理解的", "有洞察力和深度的"] },
+            { question: "30. 在规划未来时，你更注重：", options: ["具体目标和步骤", "可能性和机会", "人际关系和发展", "稳定和安全"] },
+            { question: "31. 你更喜欢的生活方式是：", options: ["有计划、有规律的", "自发、随性的", "充满变化和挑战的", "平静和稳定的"] },
+            { question: "32. 当与人交流时，你更注重：", options: ["内容的准确和逻辑", "气氛的和谐和舒适", "思想的深度和新颖", "实际的效用和价值"] },
+            { question: "33. 你更倾向于认为：", options: ["世界是充满机遇的", "世界是需要谨慎对待的", "世界是相互联系的", "世界是客观存在的事实"] },
+            { question: "34. 在处理任务时，你更喜欢：", options: ["一次专注于一个任务", "同时处理多个任务", "与他人合作完成", "按照自己的节奏进行"] },
+            { question: "35. 你更被认为是：", options: ["实际和现实的", "理想和远见的", "理性和客观的", "感性和主观的"] },
+            { question: "36. 在社交场合中，你通常：", options: ["主动介绍自己和他人", "等待他人介绍自己", "与熟悉的人待在一起", "观察和了解在场的人"] },
+            { question: "37. 你更看重：", options: ["个人的成就和认可", "团队的和谐和合作", "知识的获取和理解", "情感的连接和共享"] },
+            { question: "38. 当面对挑战时，你通常：", options: ["感到兴奋和动力", "感到紧张和担忧", "冷静分析和计划", "寻求支持和帮助"] },
+            { question: "39. 你更倾向于：", options: ["坚持自己的观点", "适应他人的观点", "寻找共同点", "提出新的视角"] },
+            { question: "40. 在做决定时，你更依赖：", options: ["客观数据和分析", "个人价值观和信念", "他人的意见和建议", "直觉和内心感受"] },
+            { question: "41. 你更喜欢的工作方式是：", options: ["独立完成，自己负责", "团队合作，共同承担", "有明确指令和指导", "自由发挥，少受限制"] },
+            { question: "42. 在周末，你通常：", options: ["完成计划中的任务", "随心所欲地安排", "参加社交活动", "享受独处时光"] },
+            { question: "43. 当学习新东西时，你更喜欢：", options: ["了解基本原理", "掌握实用技能", "探索多种可能性", "与他人交流学习"] },
+            { question: "44. 你更被认为是：", options: ["果断和坚决的", "随和和包容的", "创意和创新的", "可靠和稳定的"] },
+            { question: "45. 处理问题时，你倾向于：", options: ["找出根本原因", "解决表面症状", "预防未来发生", "适应和接受"] },
+            { question: "46. 在团队中，你通常：", options: ["设定目标和方向", "支持和鼓励他人", "提出质疑和改进", "确保流程和规范"] },
+            { question: "47. 你更看重：", options: ["事实和真相", "和谐和关系", "进步和发展", "传统和稳定"] },
+            { question: "48. 当面对压力时，你通常：", options: ["更加专注和高效", "感到焦虑和分散", "寻求他人支持", "暂时逃避和放松"] },
+            { question: "49. 你更倾向于相信：", options: ["科学和证据", "直觉和灵感", "经验和传统", "权威和专家"] },
+            { question: "50. 在规划旅行时，你更喜欢：", options: ["参观著名景点", "探索未知地方", "放松和休息", "体验当地文化"] },
+            { question: "51. 你更愿意被描述为：", options: ["坚强和独立的", "温和和体贴的", "聪明和有见识的", "有趣和富有活力的"] },
+            { question: "52. 当与人争论时，你更注重：", options: ["赢得争论", "保持关系", "达成共识", "表达观点"] },
+            { question: "53. 你更喜欢的朋友类型是：", options: ["直率和诚实的", "体贴和周到的", "聪明和有趣的", "可靠和忠诚的"] },
+            { question: "54. 在空闲时间，你通常：", options: ["锻炼身体或运动", "阅读或学习", "进行艺术创作", "社交或聚会"] },
+            { question: "55. 当面对新环境时，你通常：", options: ["迅速适应并主导", "观察和学习", "寻找熟悉元素", "感到不安和紧张"] },
+            { question: "56. 你更倾向于认为：", options: ["未来可以通过规划改变", "未来充满不确定性", "重要的是当下时刻", "传统和经验很重要"] },
+            { question: "57. 在做决定时，你更注重：", options: ["逻辑一致性", "道德正确性", "实际效果", "人际关系影响"] },
+            { question: "58. 你更喜欢的工作环境是：", options: ["竞争和挑战性的", "合作和支持性的", "创造和探索性的", "稳定和可预测的"] },
+            { question: "59. 当解决问题时，你更倾向于：", options: ["分析所有可能方案", "选择第一个可行方案", "咨询专家意见", "凭直觉选择"] },
+            { question: "60. 你更被认为是：", options: ["严肃和认真的", "轻松和幽默的", "深刻和复杂的", "简单和直接的"] },
+            { question: "61. 在社交活动中，你通常：", options: ["认识很多新朋友", "与几个朋友深入交流", "帮助组织活动", "享受氛围和观察"] },
+            { question: "62. 你更看重：", options: ["个人自由和独立", "社会责任和义务", "知识和真理", "爱和连接"] },
+            { question: "63. 当学习新知识时，你更喜欢：", options: ["系统的理论学习", "实践中的应用学习", "与他人的讨论学习", "个人的反思学习"] },
+            { question: "64. 你更倾向于：", options: ["坚持原则和标准", "适应情况和需求", "考虑他人感受", "追求效率和结果"] },
+            { question: "65. 在团队项目中，你通常：", options: ["确保任务完成", "提出创新想法", "维护团队和谐", "关注细节质量"] },
+            { question: "66. 当面对冲突时，你更倾向于：", options: ["直面问题，寻求解决", "避免冲突，保持和平", "妥协让步，维持关系", "坚持己见，不轻易妥协"] },
+            { question: "67. 你更愿意被描述为：", options: ["有决断力的", "有同情心的", "有创造力的", "有责任心的"] },
+            { question: "68. 在规划未来时，你更注重：", options: ["实现个人目标", "维护人际关系", "追求知识和成长", "确保安全和稳定"] },
+            { question: "69. 你更喜欢的生活方式是：", options: ["忙碌和充实的", "平静和简单的", "多变和刺激的", "有规律和可预测的"] },
+            { question: "70. 当与人交流时，你更注重：", options: ["信息的准确性", "关系的融洽性", "思想的深度", "结果的实用性"] },
+            { question: "71. 你更倾向于认为：", options: ["成功靠个人努力", "成功靠团队合作", "成功靠机遇运气", "成功靠规划准备"] },
+            { question: "72. 在处理任务时，你更喜欢：", options: ["按计划逐步进行", "灵活调整应对", "与他人协作完成", "独立自主完成"] },
+            { question: "73. 你更被认为是：", options: ["外向和活跃的", "内向和安静的", "务实和落地的", "理想和远见的"] },
+            { question: "74. 在社交场合中，你通常：", options: ["感到精力充沛", "感到精力消耗", "选择性地参与", "完全避免参加"] },
+            { question: "75. 你更看重：", options: ["成就和成功", "关系和和谐", "知识和智慧", "自由和自主"] },
+            { question: "76. 当面对挑战时，你通常：", options: ["迎难而上", "谨慎应对", "寻求帮助", "回避避免"] },
+            { question: "77. 你更倾向于：", options: ["改变环境适应自己", "适应环境变化", "寻求平衡点", "创造新环境"] },
+            { question: "78. 在做决定时，你更依赖：", options: ["理性分析", "情感价值", "实践经验", "直觉判断"] },
+            { question: "79. 你更喜欢的工作方式是：", options: ["有明确 deadline", "自由安排时间", "团队协作", "独立完成"] },
+            { question: "80. 在周末，你通常：", options: ["完成未完成的工作", "彻底放松休息", "学习新技能", "社交和娱乐"] },
+            { question: "81. 当学习新东西时，你更喜欢：", options: ["掌握实用技能", "理解深层理论", "探索多种方法", "向他人学习"] },
+            { question: "82. 你更被认为是：", options: ["严格和要求的", "宽容和理解的", "创新和独特的", "传统和保守的"] },
+            { question: "83. 处理问题时，你倾向于：", options: ["立即采取行动", "仔细分析再行动", "咨询他人意见", "等待更好时机"] },
+            { question: "84. 在团队中，你通常：", options: ["担任领导角色", "支持协助角色", "创意提出角色", "质量控制角色"] },
+            { question: "85. 你更看重：", options: ["效率和生产力", "人际关系质量", "个人成长发展", "社会稳定和谐"] },
+            { question: "86. 当面对压力时，你通常：", options: ["变得更加专注", "变得容易分心", "寻求他人支持", "独自处理应对"] },
+            { question: "87. 你更倾向于相信：", options: ["科学和理性", "直觉和灵感", "传统和经验", "权威和专家"] },
+            { question: "88. 在规划旅行时，你更喜欢：", options: ["详细计划每个环节", "大致方向随机应变", "冒险和未知体验", "舒适和熟悉安排"] },
+            { question: "89. 你更愿意被描述为：", options: ["有领导力的", "有同情心的", "有创造力的", "有责任感的"] },
+            { question: "90. 你通常如何做出重要决定？", options: ["基于逻辑分析", "基于个人价值观", "咨询他人意见", "凭直觉和感觉"] }
+        ];
+
+        // 第二部分：60道认同感题
+        const identityQuestions = [
+            { question: "91. 我常常反思自己的行为和动机", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "92. 我享受帮助他人实现他们的目标", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "93. 我对艺术和美的体验非常敏感", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "94. 我倾向于按照计划和清单行事", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "95. 我喜欢探索新的想法和概念", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "96. 我重视稳定和安全的生活环境", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "97. 我常常是朋友圈中组织活动的人", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "98. 我享受独处的时间来恢复精力", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "99. 我倾向于关注他人的情感需求", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "100. 我喜欢分析和解决复杂问题", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "101. 我经常思考人生的意义和目的", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "102. 我倾向于遵守社会规范和期望", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "103. 我喜欢尝试新的做事方式", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "104. 我重视传统和习俗", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "105. 我常常注意到环境中的细节变化", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "106. 我喜欢想象未来的可能性", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "107. 我倾向于直接表达我的想法和感受", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "108. 我经常考虑我的决定对他人的影响", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "109. 我喜欢参与激烈的辩论和讨论", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "110. 我倾向于避免冲突和对抗", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "111. 我享受学习新技能和知识", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "112. 我喜欢保持生活空间的整洁有序", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "113. 我常常被描述为有创造力和想象力", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "114. 我倾向于务实和脚踏实地", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "115. 我经常为未来做详细的计划", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "116. 我喜欢随性而为，享受当下", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "117. 我重视逻辑和理性超过情感", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "118. 我做决定时主要考虑个人价值观", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "119. 我喜欢与各种各样的人交流", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "120. 我更喜欢与少数亲密朋友深交", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "121. 我常常注意到他人的情绪变化", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "122. 我倾向于关注事实和数据", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "123. 我喜欢探索未知的领域", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "124. 我更喜欢熟悉和舒适的环境", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "125. 我常常是第一个尝试新事物的人", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "126. 我倾向于谨慎行事，避免风险", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "127. 我享受解决实际问题的过程", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "128. 我喜欢思考抽象的概念和理论", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "129. 我倾向于坚持自己的信念和原则", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "130. 我能够灵活适应变化的环境", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "131. 我常常为他人提供情感支持", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "132. 我喜欢分析和评估情况", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "133. 我重视个人的独立和自主", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "134. 我喜欢成为团队的一部分", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "135. 我常常提出改进的建议", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "136. 我倾向于接受事物的现状", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "137. 我喜欢组织和规划活动", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "138. 我更喜欢自由随性的生活方式", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "139. 我常常思考如何让世界变得更好", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "140. 我专注于自己的责任和义务", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "141. 我喜欢挑战现有的观念和方法", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "142. 我倾向于尊重权威和经验", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "143. 我常常被描述为热情和充满活力", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "144. 我通常表现得冷静和保守", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "145. 我喜欢同时处理多个任务", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "146. 我更喜欢一次专注于一件事情", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "147. 我常常从大处着眼，关注整体", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "148. 我倾向于注意细节和具体事实", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "149. 我喜欢与他人分享我的想法", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] },
+            { question: "150. 我倾向于保留我的想法直到它们成熟", options: ["非常不符合", "不太符合", "一般", "比较符合", "非常符合"] }
+        ];
+
+        // 第三部分：50道场景题
+        const scenarioQuestions = [
+            { question: "151. 当你参加一个全是陌生人的聚会时，你通常会：", options: ["主动介绍自己并与多人交谈", "与一两个人深入交流", "等待别人主动与你交谈", "尽量避开交流，早早离开"] },
+            { question: "152. 如果你的朋友因为个人问题情绪低落，你会：", options: ["给予情感支持和安慰", "提供实际建议和解决方案", "分析问题的原因和影响", "给予空间让他们自己处理"] },
+            { question: "153. 当你需要做一个重要的人生决定时，你更可能：", options: ["列出利弊并理性分析", "跟随内心的感受和直觉", "咨询亲友的意见和建议", "收集大量信息再决定"] },
+            { question: "154. 在工作中，你更倾向于：", options: ["按照既定计划和流程工作", "灵活应对变化和机会", "与团队密切合作", "独立自主地完成任务"] },
+            { question: "155. 当计划一个假期时，你通常会：", options: ["制定详细的行程安排", "只确定大致方向，随机应变", "寻求旅伴的意见共同决定", "选择熟悉的地方减少不确定性"] },
+            { question: "156. 当你遇到一个复杂的技术问题时，你会：", options: ["系统地分析问题并找出根本原因", "尝试各种方法直到找到有效的", "寻求专家或有经验者的帮助", "凭直觉选择可能的解决方案"] },
+            { question: "157. 在团队项目中，你通常扮演的角色是：", options: ["组织者和领导者", "创意提出者和创新者", "协调者和支持者", "执行者和完成者"] },
+            { question: "158. 当你与朋友意见不一致时，你通常会：", options: ["直接表达不同观点并讨论", "避免争论以保持和谐", "寻求妥协方案", "保留意见但不表达"] },
+            { question: "159. 当你学习一门新学科时，你更喜欢：", options: ["从基础理论开始系统学习", "通过实践案例学习", "与他人讨论和交流学习", "自主探索和发现学习"] },
+            { question: "160. 当你面临一个紧迫的截止日期时，你会：", options: ["制定详细计划并按部就班完成", "集中精力高效工作", "寻求他人帮助分担任务", "感到压力但最终完成任务"] },
+            { question: "161. 当你进入一个新的社交环境时，你通常会：", options: ["迅速适应并主动交流", "观察环境和他人的行为", "寻找熟悉的面孔或事物", "感到不安希望尽快离开"] },
+            { question: "162. 当朋友分享他们的个人问题时，你倾向于：", options: ["倾听并给予情感支持", "提供实际的建议和帮助", "分析问题的根源和解决方案", "分享自己的类似经历"] },
+            { question: "163. 当你需要做出一个道德决定时，你主要依赖：", options: ["个人的价值观和信念", "社会的规范和期望", "逻辑分析和后果评估", "直觉和内心的声音"] },
+            { question: "164. 在工作中遇到一个新项目时，你首先会：", options: ["了解项目的整体目标和范围", "分析项目的具体任务和要求", "考虑项目的人际关系方面", "想象项目的可能结果和影响"] },
+            { question: "165. 当规划你的财务时，你倾向于：", options: ["制定详细的预算和计划", "大致规划主要支出", "根据当前需要灵活调整", "相信船到桥头自然直"] },
+            { question: "166. 当你遇到一个需要创造性解决方案的问题时，你会：", options: ["brainstorm多种可能方案", "借鉴过去的经验和案例", "咨询他人的想法和意见", "深入分析问题的各个方面"] },
+            { question: "167. 在团队讨论中，你通常：", options: ["积极参与并表达观点", "倾听他人后再发表意见", "促进讨论和共识形成", "关注讨论的逻辑和事实"] },
+            { question: "168. 当你与亲密的人发生争执时，你倾向于：", options: ["直接面对问题并解决", "避免冲突保持关系", "寻求第三方调解", "暂时离开冷静后再处理"] },
+            { question: "169. 当你学习一项新技能时，你更喜欢：", options: ["跟随教程一步步学习", "直接尝试并从错误中学习", "向有经验的人学习", "理解原理后自己探索"] },
+            { question: "170. 当你面对多个任务时，你通常会：", options: ["按优先级顺序处理", "同时进行多个任务", "寻求帮助分担任务", "专注于最感兴趣的任务"] },
+            { question: "171. 当你参加一个大型社交活动时，你通常会：", options: ["与多人交流建立广泛联系", "与少数人进行深入交流", "协助组织或支持活动", "观察和享受活动氛围"] },
+            { question: "172. 当朋友情绪激动需要支持时，你倾向于：", options: ["提供情感安慰和理解", "给予实际建议和帮助", "帮助分析情况和选项", "陪伴但不过多干预"] },
+            { question: "173. 当你面临一个涉及价值观的决策时，你会：", options: ["坚持自己的核心价值观", "考虑社会和他人的期望", "权衡各种因素的利弊", "跟随内心的直觉和感受"] },
+            { question: "174. 当开始一项新工作时，你首先会：", options: ["了解组织结构和文化", "掌握具体工作流程和要求", "建立与同事的关系网络", "想象自己在这个岗位的发展"] },
+            { question: "175. 当规划你的长期目标时，你倾向于：", options: ["设定具体可衡量的目标", "保持灵活适应变化", "考虑目标对人际关系的影响", "关注个人的成长和实现"] },
+            { question: "176. 当你遇到一个需要创新思维的问题时，你会：", options: ["从多个角度探索可能性", "参考类似问题的解决方案", "团队讨论激发新想法", "深入分析问题的本质"] },
+            { question: "177. 在团队设置中，你更愿意：", options: ["担任领导或协调角色", "贡献创意和新的视角", "支持团队和谐与合作", "负责具体任务的执行"] },
+            { question: "178. 当你与合作伙伴有分歧时，你倾向于：", options: ["直接讨论分歧点", "避免正面冲突", "寻求共同点和妥协", "暂时搁置分歧"] },
+            { question: "179. 当你接触一个新领域时，你更喜欢：", options: ["系统学习理论基础", "通过实践积累经验", "向专家请教学习", "自主探索和发现"] },
+            { question: "180. 当你面对压力大的情况时，你通常会：", options: ["保持冷静并分析情况", "寻求他人的支持和帮助", "通过行动缓解压力", "暂时逃避转移注意力"] },
+            { question: "181. 当你参加一个工作会议时，你通常会：", options: ["积极参与讨论和决策", "倾听并仔细考虑后发言", "促进会议效率和成果", "关注会议的逻辑和事实"] },
+            { question: "182. 当亲密的朋友经历困难时期时，你会：", options: ["提供持续的情感支持", "给予实际的帮助和建议", "帮助分析问题和解决方案", "尊重空间但表示支持"] },
+            { question: "183. 当你必须做一个影响他人的决定时，你会：", options: ["考虑决定对他人的影响", "基于事实和数据做决定", "咨询受影响者的意见", "相信自己的判断和直觉"] },
+            { question: "184. 当面对一个新的工作项目时，你首先：", options: ["了解项目的背景和目的", "分析项目的具体任务", "考虑项目团队的合作", "想象项目的可能成果"] },
+            { question: "185. 当考虑你的职业发展时，你倾向于：", options: ["制定详细的职业规划", "保持灵活应对机会", "考虑工作与生活的平衡", "关注个人的兴趣和热情"] },
+            { question: "186. 当你遇到一个需要非传统解决方案的问题时，你会：", options: ["探索全新的方法和思路", "参考其他领域的解决方案", "团队 brainstorming", "深入分析问题的特殊性"] },
+            { question: "187. 在团队环境中，你通常被认为是：", options: ["组织者和推动者", "创意源和创新者", "支持者和协调者", "执行者和完成者"] },
+            { question: "188. 当你与家人有不同意见时，你倾向于：", options: ["坦诚表达自己的观点", "避免争论维持和谐", "寻求理解和妥协", "尊重但保留自己意见"] },
+            { question: "189. 当你学习复杂的新概念时，你更喜欢：", options: ["系统学习建立知识框架", "通过实例理解概念", "与他人讨论深化理解", "自主探索形成理解"] },
+            { question: "190. 当你同时面临多个紧急任务时，你会：", options: ["prioritise并逐个处理", "多任务同时进行", "寻求帮助分担任务", "专注于最重要的任务"] },
+            { question: "191. 当你参加一个社区活动时，你通常会：", options: ["主动参与组织和策划", "贡献创意和想法", "协助支持和协调", "作为参与者享受活动"] },
+            { question: "192. 当朋友寻求情感建议时，你倾向于：", options: ["倾听并提供情感支持", "给予实际的建议和指导", "帮助分析情况和选项", "分享类似经历和感受"] },
+            { question: "193. 当你做一个影响你人际关系的决定时，你会：", options: ["优先考虑关系的维护", "基于理性分析做决定", "咨询相关人的意见", "跟随内心的感受"] },
+            { question: "194. 当开始一项新的业余爱好时，你首先会：", options: ["系统学习相关知识和技能", "直接尝试并从实践中学习", "寻找志同道合的人一起学习", "探索自己的兴趣和方式"] },
+            { question: "195. 当规划你的人生路径时，你倾向于：", options: ["设定明确的目标和里程碑", "保持开放应对机遇", "考虑对家人和朋友的影响", "关注个人的成长和实现"] },
+            { question: "196. 当你遇到一个需要快速决策的危机时，你会：", options: ["迅速分析情况并做出决定", "依靠直觉和本能反应", "咨询在场他人的意见", "遵循既定程序和协议"] },
+            { question: "197. 在合作项目中，你通常承担的角色是：", options: ["项目领导和协调者", "创意提供者和创新者", "团队支持者和润滑剂", "任务执行者和完成者"] },
+            { question: "198. 当你与同事有不同观点时，你倾向于：", options: ["直接表达并讨论差异", "避免冲突保持专业", "寻求共同点和妥协", "尊重差异但坚持己见"] },
+            { question: "199. 当你探索一个全新领域时，你更喜欢：", options: ["系统学习建立知识体系", "通过实践探索和发现", "向专家学习获取指导", "自主探索形成独特理解"] },
+            { question: "200. 当你处于高度压力的情况下，你通常会：", options: ["保持冷静并分析应对", "寻求他人的支持和帮助", "通过行动缓解压力", "需要独处时间恢复平衡"] }
+        ];
+
+        // 初始化变量
+        let currentSection = 0;
+        const sections = ['welcome', 'section1', 'section2', 'section3', 'results'];
+        const answers = {
+            section1: new Array(basicQuestions.length).fill(null),
+            section2: new Array(identityQuestions.length).fill(null),
+            section3: new Array(scenarioQuestions.length).fill(null)
+        };
+
+        // DOM 元素
+        const progressBar = document.getElementById('progressBar');
+        const startTestBtn = document.getElementById('startTest');
+        const prev1Btn = document.getElementById('prev1');
+        const next1Btn = document.getElementById('next1');
+        const prev2Btn = document.getElementById('prev2');
+        const next2Btn = document.getElementById('next2');
+        const prev3Btn = document.getElementById('prev3');
+        const submitBtn = document.getElementById('submitTest');
+        const restartBtn = document.getElementById('restartTest');
+
+        // 初始化测试
+        function initTest() {
+            // 生成第一部分题目
+            renderQuestions('questions1', basicQuestions, 'section1', 0);
+            
+            // 生成第二部分题目
+            renderQuestions('questions2', identityQuestions, 'section2', basicQuestions.length);
+            
+            // 生成第三部分题目
+            renderQuestions('questions3', scenarioQuestions, 'section3', basicQuestions.length + identityQuestions.length);
+            
+            // 加载保存的答案
+            loadSavedAnswers();
+            
+            // 更新进度条
+            updateProgressBar();
+            
+            // 更新按钮状态
+            updateButtonStates();
+        }
+
+        // 渲染题目
+        function renderQuestions(containerId, questions, section, startIndex) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            questions.forEach((questionData, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = questionData.question;
+                questionDiv.appendChild(questionText);
+                
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                
+                questionData.options.forEach((option, optionIndex) => {
+                    const optionBtn = document.createElement('div');
+                    optionBtn.className = 'option';
+                    optionBtn.textContent = option;
+                    optionBtn.dataset.value = optionIndex;
+                    
+                    optionBtn.addEventListener('click', () => {
+                        // 移除同一问题中其他选项的选中状态
+                        const siblings = optionsDiv.querySelectorAll('.option');
+                        siblings.forEach(sibling => {
+                            sibling.classList.remove('selected');
+                        });
+                        
+                        // 选中当前选项
+                        optionBtn.classList.add('selected');
+                        
+                        // 保存答案
+                        answers[section][index] = optionIndex;
+                        saveAnswers();
+                        updateProgressBar();
+                        updateButtonStates();
+                    });
+                    
+                    optionsDiv.appendChild(optionBtn);
+                });
+                
+                questionDiv.appendChild(optionsDiv);
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // 保存答案到本地存储
+        function saveAnswers() {
+            localStorage.setItem('mbtiTestAnswers', JSON.stringify(answers));
+        }
+
+        // 从本地存储加载答案
+        function loadSavedAnswers() {
+            const savedAnswers = localStorage.getItem('mbtiTestAnswers');
+            if (savedAnswers) {
+                const parsedAnswers = JSON.parse(savedAnswers);
+                Object.keys(parsedAnswers).forEach(section => {
+                    if (answers[section]) {
+                        parsedAnswers[section].forEach((answer, index) => {
+                            if (answer !== null && answer !== undefined) {
+                                answers[section][index] = answer;
+                                
+                                // 更新UI
+                                let questionIndex;
+                                if (section === 'section1') {
+                                    questionIndex = index;
+                                } else if (section === 'section2') {
+                                    questionIndex = index + basicQuestions.length;
+                                } else if (section === 'section3') {
+                                    questionIndex = index + basicQuestions.length + identityQuestions.length;
+                                }
+                                
+                                const questionContainers = document.querySelectorAll('.question-container');
+                                if (questionContainers[questionIndex]) {
+                                    const optionButtons = questionContainers[questionIndex].querySelectorAll('.option');
+                                    if (optionButtons[answer]) {
+                                        optionButtons.forEach(btn => btn.classList.remove('selected'));
+                                        optionButtons[answer].classList.add('selected');
+                                    }
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+        }
+
+        // 更新进度条
+        function updateProgressBar() {
+            let totalQuestions = 0;
+            let answeredQuestions = 0;
+            
+            Object.values(answers).forEach(section => {
+                section.forEach(answer => {
+                    totalQuestions++;
+                    if (answer !== null && answer !== undefined) answeredQuestions++;
+                });
+            });
+            
+            const progress = totalQuestions > 0 ? (answeredQuestions / totalQuestions) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // 显示指定部分
+        function showSection(sectionIndex) {
+            // 隐藏所有部分
+            sections.forEach(section => {
+                document.getElementById(section).classList.remove('active');
+            });
+            
+            // 显示目标部分
+            document.getElementById(sections[sectionIndex]).classList.add('active');
+            
+            currentSection = sectionIndex;
+            
+            // 更新按钮状态
+            updateButtonStates();
+            
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+
+        // 更新按钮状态
+        function updateButtonStates() {
+            // 第一部分按钮 - 只要有任何答案就可以进入下一部分
+            const section1Answered = answers.section1.some(answer => answer !== null && answer !== undefined);
+            if (next1Btn) next1Btn.disabled = !section1Answered;
+            
+            // 第二部分按钮
+            const section2Answered = answers.section2.some(answer => answer !== null && answer !== undefined);
+            if (next2Btn) next2Btn.disabled = !section2Answered;
+            
+            // 第三部分按钮
+            const section3Answered = answers.section3.some(answer => answer !== null && answer !== undefined);
+            if (submitBtn) submitBtn.disabled = !section3Answered;
+        }
+
+        // 计算MBTI类型
+        function calculateMBTI() {
+            // 初始化维度分数
+            let E = 0, I = 0; // 外向(E) vs 内向(I)
+            let S = 0, N = 0; // 实感(S) vs 直觉(N)
+            let T = 0, F = 0; // 思考(T) vs 情感(F)
+            let J = 0, P = 0; // 判断(J) vs 感知(P)
+            
+            // 计算第一部分分数 (基础人格特质)
+            answers.section1.forEach((answer, index) => {
+                if (answer !== null && answer !== undefined) {
+                    // 根据题目索引和答案计算各维度分数
+                    const dimension = index % 4;
+                    // 将0-3的答案转换为-1.5到1.5的分数（根据选项数量调整）
+                    const score = (answer - (basicQuestions[index].options.length - 1) / 2) * 1.5;
+                    
+                    switch(dimension) {
+                        case 0: 
+                            if (score > 0) E += score; else I += Math.abs(score);
+                            break;
+                        case 1: 
+                            if (score > 0) S += score; else N += Math.abs(score);
+                            break;
+                        case 2: 
+                            if (score > 0) T += score; else F += Math.abs(score);
+                            break;
+                        case 3: 
+                            if (score > 0) J += score; else P += Math.abs(score);
+                            break;
+                    }
+                }
+            });
+            
+            // 计算第二部分分数 (认同感)
+            answers.section2.forEach((answer, index) => {
+                if (answer !== null && answer !== undefined) {
+                    const dimension = index % 4;
+                    const score = (answer - (identityQuestions[index].options.length - 1) / 2) * 1.5;
+                    
+                    switch(dimension) {
+                        case 0: 
+                            if (score > 0) E += score; else I += Math.abs(score);
+                            break;
+                        case 1: 
+                            if (score > 0) S += score; else N += Math.abs(score);
+                            break;
+                        case 2: 
+                            if (score > 0) T += score; else F += Math.abs(score);
+                            break;
+                        case 3: 
+                            if (score > 0) J += score; else P += Math.abs(score);
+                            break;
+                    }
+                }
+            });
+            
+            // 计算第三部分分数 (场景题)
+            answers.section3.forEach((answer, index) => {
+                if (answer !== null && answer !== undefined) {
+                    const dimension = index % 4;
+                    const score = (answer - (scenarioQuestions[index].options.length - 1) / 2) * 1.5;
+                    
+                    switch(dimension) {
+                        case 0: 
+                            if (score > 0) E += score; else I += Math.abs(score);
+                            break;
+                        case 1: 
+                            if (score > 0) S += score; else N += Math.abs(score);
+                            break;
+                        case 2: 
+                            if (score > 0) T += score; else F += Math.abs(score);
+                            break;
+                        case 3: 
+                            if (score > 0) J += score; else P += Math.abs(score);
+                            break;
+                    }
+                }
+            });
+            
+            // 计算各维度的百分比
+            const eTotal = E + I;
+            const sTotal = S + N;
+            const tTotal = T + F;
+            const jTotal = J + P;
+            
+            const eScore = eTotal > 0 ? Math.round((E / eTotal) * 100) : 50;
+            const sScore = sTotal > 0 ? Math.round((S / sTotal) * 100) : 50;
+            const tScore = tTotal > 0 ? Math.round((T / tTotal) * 100) : 50;
+            const jScore = jTotal > 0 ? Math.round((J / jTotal) * 100) : 50;
+            
+            // 确定MBTI类型
+            const type = [
+                E > I ? 'E' : 'I',
+                S > N ? 'S' : 'N',
+                T > F ? 'T' : 'F',
+                J > P ? 'J' : 'P'
+            ].join('');
+            
+            return {
+                type,
+                dimensions: {
+                    E: eScore,
+                    I: 100 - eScore,
+                    S: sScore,
+                    N: 100 - sScore,
+                    T: tScore,
+                    F: 100 - tScore,
+                    J: jScore,
+                    P: 100 - jScore
+                }
+            };
+        }
+
+        // 显示测试结果
+        function showResults() {
+            const result = calculateMBTI();
+            const { type, dimensions } = result;
+            
+            // 更新人格类型结果
+            const typeResult = document.getElementById('typeResult');
+            typeResult.innerHTML = `
+                <div class="type-acronym">${type}</div>
+                <div class="type-name">${getTypeName(type)}</div>
+                <div class="type-description">
+                    ${getTypeDescription(type)}
+                </div>
+            `;
+            
+            // 更新维度分析
+            const dimensionAnalysis = document.getElementById('dimensionAnalysis');
+            dimensionAnalysis.innerHTML = `
+                <div class="dimension">
+                    <div class="dimension-title">外向 (E) vs 内向 (I)</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${dimensions.E}%"></div>
+                    </div>
+                    <div class="dimension-labels">
+                        <span>外向 ${dimensions.E}%</span>
+                        <span>内向 ${dimensions.I}%</span>
+                    </div>
+                    <div class="dimension-analysis">
+                        ${getDimensionAnalysis('EI', dimensions.E, dimensions.I)}
+                    </div>
+                </div>
+                <div class="dimension">
+                    <div class="dimension-title">实感 (S) vs 直觉 (N)</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${dimensions.S}%"></div>
+                    </div>
+                    <div class="dimension-labels">
+                        <span>实感 ${dimensions.S}%</span>
+                        <span>直觉 ${dimensions.N}%</span>
+                    </div>
+                    <div class="dimension-analysis">
+                        ${getDimensionAnalysis('SN', dimensions.S, dimensions.N)}
+                    </div>
+                </div>
+                <div class="dimension">
+                    <div class="dimension-title">思考 (T) vs 情感 (F)</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${dimensions.T}%"></div>
+                    </div>
+                    <div class="dimension-labels">
+                        <span>思考 ${dimensions.T}%</span>
+                        <span>情感 ${dimensions.F}%</span>
+                    </div>
+                    <div class="dimension-analysis">
+                        ${getDimensionAnalysis('TF', dimensions.T, dimensions.F)}
+                    </div>
+                </div>
+                <div class="dimension">
+                    <div class="dimension-title">判断 (J) vs 感知 (P)</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${dimensions.J}%"></div>
+                    </div>
+                    <div class="dimension-labels">
+                        <span>判断 ${dimensions.J}%</span>
+                        <span>感知 ${dimensions.P}%</span>
+                    </div>
+                    <div class="dimension-analysis">
+                        ${getDimensionAnalysis('JP', dimensions.J, dimensions.P)}
+                    </div>
+                </div>
+            `;
+            
+            // 更新性格特质深度分析
+            const personalityAnalysis = document.getElementById('personalityAnalysis');
+            personalityAnalysis.innerHTML = getPersonalityAnalysis(type, dimensions);
+            
+            // 更新职业建议
+            const careerRec = document.getElementById('careerRecommendations');
+            careerRec.innerHTML = getCareerRecommendations(type, dimensions);
+            
+            // 更新恋爱建议
+            const relationshipRec = document.getElementById('relationshipRecommendations');
+            relationshipRec.innerHTML = getRelationshipRecommendations(type, dimensions);
+            
+            // 更新发展建议
+            const developmentRec = document.getElementById('developmentRecommendations');
+            developmentRec.innerHTML = getDevelopmentRecommendations(type, dimensions);
+        }
+
+        // 获取人格类型名称
+        function getTypeName(type) {
+            const typeNames = {
+                'INTJ': '建筑师 - 富有想象力和战略性的思想家',
+                'INTP': '逻辑学家 - 创新发明家，对知识有着无止境的渴望',
+                'ENTJ': '指挥官 - 大胆，富有想象力且意志强大的领导者',
+                'ENTP': '辩论家 - 聪明好奇的思想者，不会放弃任何智力上的挑战',
+                'INFJ': '提倡者 - 安静而神秘，同时鼓舞人心且不知疲倦的理想主义者',
+                'INFP': '调停者 - 诗意，善良的利他主义者，总是热情地提供帮助',
+                'ENFJ': '主人公 - 富有魅力鼓舞人心的领导者，使听众着迷',
+                'ENFP': '竞选者 - 热情，有创造力爱社交的自由灵魂',
+                'ISTJ': '物流师 - 实际且注重事实的个人，可靠性不容怀疑',
+                'ISFJ': '守卫者 - 非常专注而温暖的守护者，时刻准备保护所爱之人',
+                'ESTJ': '总经理 - 出色的管理者，在管理事情或人员方面无与伦比',
+                'ESFJ': '执政官 - 极有同情心，爱交往受欢迎的人，总是热心提供帮助',
+                'ISTP': '鉴赏家 - 大胆而实际的实验家，擅长使用各种工具',
+                'ISFP': '探险家 - 灵活有魅力的艺术家，时刻准备探索体验新事物',
+                'ESTP': '企业家 - 聪明，精力充沛且敏锐感知的人，享受冒险',
+                'ESFP': '表演者 - 自发性强，精力充沛热心的人，享受生活在聚光灯下'
+            };
+            
+            return typeNames[type] || '独特的思想家 - 拥有独特而深刻的思维方式';
+        }
+
+        // 获取人格类型描述
+        function getTypeDescription(type) {
+            const descriptions = {
+                'INTJ': '您是一个战略思想家，善于从宏观角度分析问题，能够预见未来的发展趋势。您重视知识和能力，追求效率和完美，常常在复杂系统中找到创新的解决方案。',
+                'INTP': '您是一个逻辑分析家，对理论和抽象概念有着浓厚的兴趣。您善于发现模式和不一致之处，喜欢探索各种可能性，追求知识的深度和广度。',
+                'ENTJ': '您是一个天生的领导者，善于组织和规划，能够高效地实现目标。您果断、坚决，善于在复杂情况下做出决策，并激励他人跟随您的愿景。',
+                'ENTP': '您是一个创新思考者，善于看到问题的多个角度，喜欢智力挑战和辩论。您机智、灵活，能够快速适应变化，善于找到创造性的解决方案。',
+                'INFJ': '您是一个理想主义者和倡导者，有着深刻的洞察力和强烈的价值观。您关心他人的成长和发展，致力于创造更美好的世界，善于理解复杂的人际关系。',
+                'INFP': '您是一个充满激情的理想主义者，重视真实性和深度的联系。您富有同情心，关心他人的感受，致力于活出与内心价值观一致的生活。',
+                'ENFJ': '您是一个富有魅力的激励者，善于理解和影响他人。您关心社会和谐，致力于帮助他人成长，能够创造积极、支持性的环境。',
+                'ENFP': '您是一个热情洋溢的探索者，充满好奇心和创造力。您善于看到可能性，激励他人追求梦想，享受探索新思想和经历的过程。',
+                'ISTJ': '您是一个可靠尽责的务实者，重视传统、秩序和责任。您注重细节，做事有条理，能够坚持不懈地完成任务，是组织和社区的支柱。',
+                'ISFJ': '您是一个温暖体贴的保护者，关心他人的需求和感受。您尽职尽责，注重实际帮助，善于创造和谐、稳定的环境。',
+                'ESTJ': '您是一个高效务实的组织者，善于管理和执行。您重视效率和结果，做事有条理，能够有效地组织和领导他人完成任务。',
+                'ESFJ': '您是一个热心关怀的合作者，重视人际关系和社区和谐。您善于关心他人，乐于提供实际帮助，是团队和家庭的重要凝聚力。',
+                'ISTP': '您是一个灵活务实的解决问题者，善于分析实际情况并找到有效的解决方案。您喜欢动手操作，能够冷静应对危机，享受自由和独立。',
+                'ISFP': '您是一个温和敏感的艺术者，重视审美体验和个人价值观。您善于观察细节，富有同情心，喜欢通过创造性的方式表达自己。',
+                'ESTP': '您是一个精力充沛的实干家，善于把握机会和应对挑战。您灵活、务实，能够快速适应变化，享受行动和冒险带来的刺激。',
+                'ESFP': '您是一个热情活泼的表演者，善于享受生活和与人交往。您乐观、灵活，能够带动气氛，让他人感到愉快和放松。'
+            };
+            
+            return descriptions[type] || '根据您的测试结果，您拥有独特的人格特质组合，这些特质使您在特定领域表现出色。';
+        }
+
+        // 获取维度分析
+        function getDimensionAnalysis(dimension, score1, score2) {
+            const analyses = {
+                'EI': {
+                    high: `您有${score1}%的外向倾向，表明您主要从外部世界和人际互动中获得能量。您可能喜欢社交活动，善于表达，能够快速适应新环境。`,
+                    low: `您有${score2}%的内向倾向，表明您主要从内心世界和独处时光中获得能量。您可能喜欢深度思考，享受安静的环境，在小组交流中表现更佳。`,
+                    balanced: `您在内外向维度上相对平衡，能够在社交和独处之间找到良好的平衡点。`
+                },
+                'SN': {
+                    high: `您有${score1}%的实感倾向，表明您更关注具体事实和实际经验。您可能注重细节，务实可靠，善于处理实际任务。`,
+                    low: `您有${score2}%的直觉倾向，表明您更关注可能性和整体模式。您可能富有想象力，善于看到潜在意义，喜欢探索新想法。`,
+                    balanced: `您在实感和直觉维度上相对平衡，能够兼顾现实细节和未来可能性。`
+                },
+                'TF': {
+                    high: `您有${score1}%的思考倾向，表明您在决策时更注重逻辑分析和客观标准。您可能理性公正，善于分析问题，重视真理和公平。`,
+                    low: `您有${score2}%的情感倾向，表明您在决策时更注重价值观和人际关系。您可能富有同情心，善于理解他人感受，重视和谐与关怀。`,
+                    balanced: `您在思考和情感维度上相对平衡，能够在理性和感性之间找到适当的平衡。`
+                },
+                'JP': {
+                    high: `您有${score1}%的判断倾向，表明您更喜欢有计划、有条理的生活方式。您可能做事果断，善于组织，喜欢控制和 predictability。`,
+                    low: `您有${score2}%的感知倾向，表明您更喜欢灵活、自发的生活方式。您可能适应性强，善于应对变化，享受探索和发现的过程。`,
+                    balanced: `您在判断和感知维度上相对平衡，能够兼顾计划性和灵活性。`
+                }
+            };
+            
+            const dimAnalysis = analyses[dimension];
+            const diff = Math.abs(score1 - score2);
+            
+            if (diff < 10) {
+                return dimAnalysis.balanced;
+            } else if (score1 > score2) {
+                return dimAnalysis.high;
+            } else {
+                return dimAnalysis.low;
+            }
+        }
+
+        // 获取性格特质深度分析
+        function getPersonalityAnalysis(type, dimensions) {
+            const traits = {
+                'INTJ': {
+                    strengths: ['战略思维', '独立自主', '意志坚定', '知识渊博', '创新思维'],
+                    weaknesses: ['过于批判', '固执己见', '情感疏离', '完美主义', '不擅社交'],
+                    description: '您是一个独立思考者，善于从宏观角度分析复杂问题。您重视能力和效率，对自己和他人都有较高要求。在团队中，您往往是战略规划者和问题解决者，能够预见未来的发展趋势并提出创新解决方案。'
+                },
+                'INTP': {
+                    strengths: ['逻辑思维', '好奇心强', '思想开放', '创新思维', '独立自主'],
+                    weaknesses: ['不切实际', '缺乏条理', '社交困难', '优柔寡断', '批判性强'],
+                    description: '您是一个理论探索者，对知识和真理有着不懈的追求。您善于发现概念之间的联系，能够深入分析复杂问题。在工作中，您往往是创新思想的源泉，能够提供独特的视角和解决方案。'
+                },
+                'ENTJ': {
+                    strengths: ['领导能力', '战略思维', '果断坚决', '高效组织', '沟通能力'],
+                    weaknesses: ['过于强势', '缺乏耐心', '忽视情感', '控制欲强', '工作狂倾向'],
+                    description: '您是一个天生的领导者，善于制定并执行战略计划。您果断、自信，能够激励他人实现共同目标。在组织中，您往往是变革的推动者，能够有效地管理和协调资源。'
+                },
+                'ENTP': {
+                    strengths: ['创新思维', '机智灵活', '善于辩论', '充满热情', '适应性强'],
+                    weaknesses: ['缺乏坚持', '过于争论', '不重细节', '容易分心', '不守常规'],
+                    description: '您是一个充满创意的思考者，善于看到问题的多个角度。您机智、热情，能够激发他人的思考和讨论。在工作中，您往往是创新和变革的催化剂，能够找到非传统的解决方案。'
+                },
+                'INFJ': {
+                    strengths: ['洞察力强', '富有同情心', '理想主义', '创造力强', '坚定信念'],
+                    weaknesses: ['过于敏感', '完美主义', '容易受伤', '固执己见', '逃避冲突'],
+                    description: '您是一个深刻的理想主义者，有着强烈的价值观和使命感。您善于理解他人的情感和动机，能够提供深度的指导和支持。在生活中，您往往是和谐与理解的促进者，致力于创造更有意义的人际关系。'
+                },
+                'INFP': {
+                    strengths: ['理想主义', '富有同情心', '创造力强', '开放包容', '忠于价值观'],
+                    weaknesses: ['不切实际', '过于敏感', '缺乏条理', '优柔寡断', '逃避冲突'],
+                    description: '您是一个充满热情的梦想家，重视真实性和深度的联系。您富有同情心，关心他人的福祉，致力于活出与内心价值观一致的生活。在创作和人际关系中，您往往能够带来独特的视角和深度。'
+                },
+                'ENFJ': {
+                    strengths: ['沟通能力', '富有同情心', '组织能力', '激励他人', '理想主义'],
+                    weaknesses: ['过度敏感', '过于理想化', '忽视自我', '容易受伤', '控制欲强'],
+                    description: '您是一个富有魅力的激励者，善于理解和影响他人。您关心社会和谐，致力于帮助他人成长，能够创造积极、支持性的环境。'
+                },
+                'ENFP': {
+                    strengths: ['热情洋溢', '创造力强', '适应性强', '善于沟通', '乐观积极'],
+                    weaknesses: ['缺乏专注', '过于理想化', '冲动行事', '缺乏条理', '容易分心'],
+                    description: '您是一个热情洋溢的探索者，充满好奇心和创造力。您善于看到可能性，激励他人追求梦想，享受探索新思想和经历的过程。'
+                },
+                'ISTJ': {
+                    strengths: ['可靠负责', '注重细节', '有条理', '务实稳重', '坚持不懈'],
+                    weaknesses: ['固执己见', '缺乏灵活性', '过于保守', '不善变通', '忽视情感'],
+                    description: '您是一个可靠尽责的务实者，重视传统、秩序和责任。您注重细节，做事有条理，能够坚持不懈地完成任务，是组织和社区的支柱。'
+                },
+                'ISFJ': {
+                    strengths: ['体贴关怀', '责任心强', '注重细节', '忠诚可靠', '务实稳重'],
+                    weaknesses: ['过于敏感', '缺乏自信', '回避冲突', '过于保守', '忽视自我'],
+                    description: '您是一个温暖体贴的保护者，关心他人的需求和感受。您尽职尽责，注重实际帮助，善于创造和谐、稳定的环境。'
+                },
+                'ESTJ': {
+                    strengths: ['组织能力', '果断坚决', '务实高效', '责任心强', '领导能力'],
+                    weaknesses: ['缺乏灵活性', '过于强势', '忽视情感', '固执己见', '控制欲强'],
+                    description: '您是一个高效务实的组织者，善于管理和执行。您重视效率和结果，做事有条理，能够有效地组织和领导他人完成任务。'
+                },
+                'ESFJ': {
+                    strengths: ['善于交际', '体贴关怀', '责任心强', '合作精神', '务实稳重'],
+                    weaknesses: ['过于敏感', '缺乏主见', '回避冲突', '过于传统', '忽视自我'],
+                    description: '您是一个热心关怀的合作者，重视人际关系和社区和谐。您善于关心他人，乐于提供实际帮助，是团队和家庭的重要凝聚力。'
+                },
+                'ISTP': {
+                    strengths: ['逻辑思维', '动手能力强', '适应性强', '冷静理性', '解决问题'],
+                    weaknesses: ['缺乏耐心', '不善表达', '过于独立', '冲动行事', '忽视情感'],
+                    description: '您是一个灵活务实的解决问题者，善于分析实际情况并找到有效的解决方案。您喜欢动手操作，能够冷静应对危机，享受自由和独立。'
+                },
+                'ISFP': {
+                    strengths: ['艺术敏感', '体贴关怀', '适应性强', '注重当下', '真诚自然'],
+                    weaknesses: ['过于敏感', '缺乏规划', '回避冲突', '优柔寡断', '缺乏自信'],
+                    description: '您是一个温和敏感的艺术者，重视审美体验和个人价值观。您善于观察细节，富有同情心，喜欢通过创造性的方式表达自己。'
+                },
+                'ESTP': {
+                    strengths: ['行动力强', '适应性强', '务实高效', '善于交际', '乐观积极'],
+                    weaknesses: ['缺乏耐心', '冲动行事', '不重细节', '缺乏规划', '忽视规则'],
+                    description: '您是一个精力充沛的实干家，善于把握机会和应对挑战。您灵活、务实，能够快速适应变化，享受行动和冒险带来的刺激。'
+                },
+                'ESFP': {
+                    strengths: ['热情开朗', '善于交际', '适应性强', '乐观积极', '注重当下'],
+                    weaknesses: ['缺乏专注', '冲动行事', '不重细节', '缺乏规划', '过于感性'],
+                    description: '您是一个热情活泼的表演者，善于享受生活和与人交往。您乐观、灵活，能够带动气氛，让他人感到愉快和放松。'
+                }
+            };
+            
+            const typeTraits = traits[type] || {
+                strengths: ['适应性强', '学习能力好', '平衡发展', '开放思维', '沟通能力'],
+                weaknesses: ['可能缺乏专注', '需要更多自我认知', '需加强决策力', '需提升自信', '需明确方向'],
+                description: '您的人格类型具有独特的特质组合，这些特质使您在多个领域都有发展潜力。通过进一步了解自己的优势和发展领域，您可以更好地发挥潜能。'
+            };
+            
+            return `
+                <div class="dimension-analysis">
+                    <h4>性格特质描述</h4>
+                    <p>${typeTraits.description}</p>
+                    
+                    <h4>优势特质</h4>
+                    <div class="trait-list">
+                        ${typeTraits.strengths.map(trait => `
+                            <div class="trait-item trait-positive">
+                                <strong>${trait}</strong>
+                                <p>${getTraitDescription(trait, 'strength')}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <h4>发展领域</h4>
+                    <div class="trait-list">
+                        ${typeTraits.weaknesses.map(trait => `
+                            <div class="trait-item trait-negative">
+                                <strong>${trait}</strong>
+                                <p>${getTraitDescription(trait, 'weakness')}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // 获取特质描述
+        function getTraitDescription(trait, type) {
+            const descriptions = {
+                '战略思维': '能够从宏观角度分析问题，预见未来趋势，制定长远计划',
+                '独立自主': '能够独立思考和工作，不依赖他人意见，保持自我判断',
+                '意志坚定': '一旦确定目标，就会坚持不懈地努力实现',
+                '逻辑思维': '善于分析因果关系，运用理性思维解决问题',
+                '好奇心强': '对新知识和经验保持开放态度，持续学习和探索',
+                '领导能力': '能够组织和激励他人，有效分配资源，实现共同目标',
+                '创新思维': '能够打破常规思维，提出新颖的解决方案',
+                '洞察力强': '能够深入理解问题的本质和他人的内心世界',
+                '理想主义': '持有高尚的理想和价值观，追求更有意义的生活',
+                '沟通能力': '善于表达自己的想法，理解他人的观点，促进有效交流',
+                '组织能力': '善于规划和安排事务，确保工作有序进行',
+                '适应性强': '能够快速适应环境变化，灵活应对各种情况',
+                '务实稳重': '注重实际效果，做事踏实可靠，值得信赖',
+                '体贴关怀': '能够理解他人需求，提供情感支持和实际帮助',
+                '艺术敏感': '对美有独特的感知力，善于通过艺术形式表达情感',
+                '行动力强': '能够快速采取行动，将想法转化为实际成果',
+                '热情开朗': '性格外向乐观，能够感染他人，营造积极氛围',
+                '过于批判': '可能对他人和自己要求过高，导致关系紧张',
+                '固执己见': '可能难以接受不同意见，影响团队合作',
+                '情感疏离': '可能忽视情感需求，影响人际关系深度',
+                '不切实际': '可能过于理想化，忽视现实约束条件',
+                '缺乏条理': '可能难以维持有序的工作和生活环境',
+                '过于强势': '可能压制他人意见，影响团队和谐',
+                '缺乏耐心': '可能急于求成，忽视细节和过程',
+                '过于敏感': '可能过度在意他人评价，影响自我表达',
+                '冲动行事': '可能缺乏充分思考，导致决策失误',
+                '缺乏专注': '可能难以持续关注单一任务，影响效率',
+                '优柔寡断': '可能难以做出决定，错失机会'
+            };
+            
+            return descriptions[trait] || '这一特质在您的性格中表现明显，影响着您的思维和行为方式。';
+        }
+
+        // 获取职业建议
+        function getCareerRecommendations(type, dimensions) {
+            const careers = {
+                'INTJ': [
+                    {
+                        career: '战略顾问/管理咨询',
+                        reason: '您的战略思维和分析能力使您善于帮助企业制定长远发展规划',
+                        benefits: '发挥宏观思考优势，接触各行业顶尖企业，获得丰厚回报',
+                        prospects: '企业管理需求持续增长，数字化转型带来新机遇'
+                    },
+                    {
+                        career: '数据科学家/分析师',
+                        reason: '您的逻辑思维和模式识别能力适合处理复杂数据',
+                        benefits: '高薪资待遇，工作自主性强，持续学习新技术',
+                        prospects: '大数据和AI领域快速发展，人才需求旺盛'
+                    },
+                    {
+                        career: '科研人员/工程师',
+                        reason: '您的创新思维和问题解决能力适合技术研发工作',
+                        benefits: '从事前沿技术研究，获得专业成就感',
+                        prospects: '科技创新是国家战略重点，发展空间广阔'
+                    }
+                ],
+                'INTP': [
+                    {
+                        career: '科研人员/学者',
+                        reason: '您对知识的渴求和理论探索能力适合学术研究',
+                        benefits: '思想自由，深度钻研感兴趣领域，获得学术成就',
+                        prospects: '基础研究日益受重视，跨学科研究机会增多'
+                    },
+                    {
+                        career: '软件工程师/架构师',
+                        reason: '您的逻辑思维和系统分析能力适合复杂系统设计',
+                        benefits: '高薪资，灵活工作方式，持续学习新技术',
+                        prospects: '信息技术行业持续扩张，人才需求稳定'
+                    },
+                    {
+                        career: '哲学顾问/思想家',
+                        reason: '您的深度思考和概念分析能力适合思想性工作',
+                        benefits: '探索根本性问题，影响他人思维方式',
+                        prospects: '知识经济时代，思想领导力价值日益凸显'
+                    }
+                ],
+                'ENTJ': [
+                    {
+                        career: '企业高管/创业者',
+                        reason: '您的领导力和战略规划能力适合企业管理和创业',
+                        benefits: '实现个人愿景，获得事业成就感，经济回报丰厚',
+                        prospects: '经济全球化带来新机遇，数字化转型创造新空间'
+                    },
+                    {
+                        career: '投资银行家/风险投资',
+                        reason: '您的决策力和风险把控能力适合金融投资领域',
+                        benefits: '高收入，接触各行业顶尖项目，影响力大',
+                        prospects: '金融市场持续发展，投资机会多样化'
+                    },
+                    {
+                        career: '律师/法官',
+                        reason: '您的逻辑思维和辩论能力适合法律职业',
+                        benefits: '社会地位高，专业成就感强，收入稳定',
+                        prospects: '法治社会建设推进，法律服务需求增长'
+                    }
+                ],
+                'ENTP': [
+                    {
+                        career: '市场营销专家',
+                        reason: '您的创意和说服能力适合产品推广和品牌建设',
+                        benefits: '发挥创造力，接触多元项目，收入潜力大',
+                        prospects: '数字营销快速发展，创新营销方式需求旺盛'
+                    },
+                    {
+                        career: '创业顾问',
+                        reason: '您的创新思维和风险评估能力适合指导创业者',
+                        benefits: '接触前沿商业模式，影响企业发展方向',
+                        prospects: '创业生态持续完善，专业顾问需求增长'
+                    },
+                    {
+                        career: '媒体策划',
+                        reason: '您的创意和沟通能力适合内容创作和传播',
+                        benefits: '发挥艺术才能，影响公众观点，工作多样性高',
+                        prospects: '媒体行业数字化转型，优质内容需求持续'
+                    }
+                ],
+                'INFJ': [
+                    {
+                        career: '心理咨询师',
+                        reason: '您的洞察力和同理心适合帮助他人解决心理问题',
+                        benefits: '深度人际连接，个人成长，社会价值感强',
+                        prospects: '心理健康意识提升，专业咨询需求增长'
+                    },
+                    {
+                        career: '教育工作者',
+                        reason: '您的理想主义和教导能力适合培养下一代',
+                        benefits: '影响他人成长，获得社会尊重，工作稳定性高',
+                        prospects: '教育改革持续推进，优质教育资源需求大'
+                    },
+                    {
+                        career: '社会工作者',
+                        reason: '您的同情心和服务精神适合帮助弱势群体',
+                        benefits: '实现社会价值，个人成就感强，工作意义深远',
+                        prospects: '社会福利体系完善，专业社工需求增加'
+                    }
+                ],
+                'INFP': [
+                    {
+                        career: '作家/编辑',
+                        reason: '您的想象力和文字表达能力适合文学创作',
+                        benefits: '自由表达思想，影响读者，工作自主性强',
+                        prospects: '内容创作行业繁荣，优质内容需求持续'
+                    },
+                    {
+                        career: '艺术指导',
+                        reason: '您的审美能力和创意适合艺术创作和指导',
+                        benefits: '发挥艺术才能，获得创作成就感，工作多样性高',
+                        prospects: '文化创意产业发展，艺术人才需求增长'
+                    },
+                    {
+                        career: '心理咨询师',
+                        reason: '您的同理心和理解能力适合心理辅导工作',
+                        benefits: '帮助他人成长，获得深层满足感，工作意义深远',
+                        prospects: '心理健康服务需求增加，专业人才缺口大'
+                    }
+                ],
+                'ENFJ': [
+                    {
+                        career: '人力资源经理',
+                        reason: '您的沟通能力和人际理解力适合人才管理',
+                        benefits: '促进组织发展，帮助员工成长，工作稳定性高',
+                        prospects: '人才管理重要性提升，专业HR需求增长'
+                    },
+                    {
+                        career: '培训师',
+                        reason: '您的表达能力和激励技巧适合知识传授',
+                        benefits: '影响他人成长，获得成就感，工作多样性高',
+                        prospects: '终身学习时代，培训需求持续增长'
+                    },
+                    {
+                        career: '公关专家',
+                        reason: '您的沟通能力和形象塑造力适合公共关系',
+                        benefits: '接触多元项目，发挥社交才能，收入潜力大',
+                        prospects: '品牌建设重要性提升，专业公关需求增加'
+                    }
+                ],
+                'ENFP': [
+                    {
+                        career: '活动策划',
+                        reason: '您的创意和热情适合组织和策划各类活动',
+                        benefits: '工作多样性高，发挥创造力，接触不同人群',
+                        prospects: '活动产业快速发展，专业策划需求增长'
+                    },
+                    {
+                        career: '记者',
+                        reason: '您的好奇心和沟通能力适合新闻采编',
+                        benefits: '接触社会热点，发挥写作才能，工作挑战性强',
+                        prospects: '媒体行业转型，优质内容创作者需求大'
+                    },
+                    {
+                        career: '创业导师',
+                        reason: '您的创新思维和激励能力适合指导创业者',
+                        benefits: '接触创新项目，影响企业发展，成就感强',
+                        prospects: '创业生态完善，专业指导需求增加'
+                    }
+                ],
+                'ISTJ': [
+                    {
+                        career: '会计师',
+                        reason: '您的细致和条理性适合财务数据处理',
+                        benefits: '工作稳定性高，专业性强，收入可观',
+                        prospects: '财务管理需求持续，专业会计永远需要'
+                    },
+                    {
+                        career: '行政管理',
+                        reason: '您的组织能力和责任感适合办公室管理',
+                        benefits: '工作规律性强，发挥管理才能，稳定性高',
+                        prospects: '组织运营需求稳定，管理人才始终需要'
+                    },
+                    {
+                        career: '审计师',
+                        reason: '您的细致和公正性适合财务审查工作',
+                        benefits: '专业性强，工作稳定性高，社会认可度高',
+                        prospects: '监管要求加强，审计需求持续增长'
+                    }
+                ],
+                'ISFJ': [
+                    {
+                        career: '护士',
+                        reason: '您的关怀心和细致适合医疗护理工作',
+                        benefits: '帮助他人，获得社会尊重，工作稳定性高',
+                        prospects: '医疗需求持续增长，护理人才缺口大'
+                    },
+                    {
+                        career: '教师',
+                        reason: '您的耐心和责任感适合教育工作',
+                        benefits: '影响下一代，获得成就感，工作稳定性高',
+                        prospects: '教育优先发展，教师需求持续'
+                    },
+                    {
+                        career: '社工',
+                        reason: '您的同情心和帮助意愿适合社会服务',
+                        benefits: '实现社会价值，个人满足感强，工作意义深远',
+                        prospects: '社会福利完善，专业社工需求增加'
+                    }
+                ],
+                'ESTJ': [
+                    {
+                        career: '项目经理',
+                        reason: '您的组织能力和决策力适合项目统筹',
+                        benefits: '发挥领导才能，收入可观，职业发展空间大',
+                        prospects: '项目管理专业化，人才需求持续增长'
+                    },
+                    {
+                        career: '军官',
+                        reason: '您的纪律性和领导力适合军事指挥',
+                        benefits: '社会地位高，稳定性强，培养领导能力',
+                        prospects: '国防建设持续，军事人才需求稳定'
+                    },
+                    {
+                        career: '生产经理',
+                        reason: '您的效率意识和组织能力适合生产管理',
+                        benefits: '发挥管理才能，收入可观，职业发展清晰',
+                        prospects: '制造业升级，管理人才需求增加'
+                    }
+                ],
+                'ESFJ': [
+                    {
+                        career: '客户服务',
+                        reason: '您的沟通能力和服务意识适合客户关系',
+                        benefits: '发挥社交才能，工作稳定性高，成就感强',
+                        prospects: '服务经济主导，客服专业人才需求大'
+                    },
+                    {
+                        career: '酒店管理',
+                        reason: '您的服务精神和组织能力适合酒店运营',
+                        benefits: '工作多样性高，发挥管理才能，收入可观',
+                        prospects: '旅游业发展，酒店管理人才需求增长'
+                    },
+                    {
+                        career: '社区工作者',
+                        reason: '您的关怀心和沟通能力适合社区服务',
+                        benefits: '帮助社区居民，获得成就感，工作稳定性高',
+                        prospects: '社区建设加强，专业工作者需求增加'
+                    }
+                ],
+                'ISTP': [
+                    {
+                        career: '工程师',
+                        reason: '您的动手能力和逻辑思维适合技术工作',
+                        benefits: '发挥技术才能，收入可观，工作自主性强',
+                        prospects: '技术人才需求持续，发展空间广阔'
+                    },
+                    {
+                        career: '飞行员',
+                        reason: '您的冷静和操作能力适合飞行工作',
+                        benefits: '高收入，社会地位高，工作挑战性强',
+                        prospects: '航空业发展，飞行员需求稳定'
+                    },
+                    {
+                        career: '急救人员',
+                        reason: '您的冷静和应对能力适合紧急救援',
+                        benefits: '帮助他人，成就感强，工作挑战性高',
+                        prospects: '应急体系建设，专业人才需求增加'
+                    }
+                ],
+                'ISFP': [
+                    {
+                        career: '设计师',
+                        reason: '您的审美能力和创意适合设计工作',
+                        benefits: '发挥艺术才能，工作自主性强，成就感高',
+                        prospects: '设计行业繁荣，创意人才需求大'
+                    },
+                    {
+                        career: '园艺师',
+                        reason: '您对自然的敏感和动手能力适合园艺工作',
+                        benefits: '接触自然，工作环境优美，心灵满足感强',
+                        prospects: '绿色产业发展，园艺人才需求增长'
+                    },
+                    {
+                        career: '按摩师',
+                        reason: '您的体贴和手法适合康复理疗工作',
+                        benefits: '帮助他人康复，工作稳定性高，成就感强',
+                        prospects: '健康产业快速发展，理疗人才需求大'
+                    }
+                ],
+                'ESTP': [
+                    {
+                        career: '销售经理',
+                        reason: '您的行动力和说服能力适合销售工作',
+                        benefits: '高收入潜力，工作挑战性强，发展空间大',
+                        prospects: '销售人才始终需求，收入上限高'
+                    },
+                    {
+                        career: '运动员',
+                        reason: '您的身体素质和竞争意识适合体育运动',
+                        benefits: '发挥体能优势，成就感强，社会知名度高',
+                        prospects: '体育产业发展，专业运动员需求稳定'
+                    },
+                    {
+                        career: '警察',
+                        reason: '您的行动力和勇气适合执法工作',
+                        benefits: '社会地位高，工作稳定性强，成就感强',
+                        prospects: '公共安全重要，执法人才需求持续'
+                    }
+                ],
+                'ESFP': [
+                    {
+                        career: '演员',
+                        reason: '您的表现力和感染力适合表演工作',
+                        benefits: '发挥艺术才能，知名度高，成就感强',
+                        prospects: '娱乐产业发展，表演人才需求大'
+                    },
+                    {
+                        career: '导游',
+                        reason: '您的热情和沟通能力适合旅游服务',
+                        benefits: '工作多样性高，接触不同人群，自由度高',
+                        prospects: '旅游业发展，专业导游需求增长'
+                    },
+                    {
+                        career: '幼师',
+                        reason: '您的活泼和耐心适合幼儿教育工作',
+                        benefits: '工作充满乐趣，影响儿童成长，成就感强',
+                        prospects: '早教重视程度提升，幼师需求增加'
+                    }
+                ]
+            };
+            
+            const typeCareers = careers[type] || [
+                {
+                    career: '项目管理',
+                    reason: '您的组织协调能力适合统筹复杂项目',
+                    benefits: '锻炼全面能力，获得职业成就感',
+                    prospects: '项目管理专业人才在各行业都受欢迎'
+                },
+                {
+                    career: '咨询顾问',
+                    reason: '您的分析能力和沟通技巧适合提供专业建议',
+                    benefits: '接触不同行业，持续学习成长',
+                    prospects: '知识服务需求持续增长'
+                },
+                {
+                    career: '教育培训',
+                    reason: '您的知识传授能力适合培养人才',
+                    benefits: '影响他人成长，获得社会尊重',
+                    prospects: '终身学习时代，教育需求多元化'
+                }
+            ];
+            
+            return typeCareers.map(career => `
+                <div class="recommendation">
+                    <div class="rec-icon">💼</div>
+                    <div class="rec-content">
+                        <h4>${career.career}</h4>
+                        <p><strong>适合理由：</strong>${career.reason}</p>
+                        <p><strong>职业收益：</strong>${career.benefits}</p>
+                        <p><strong>发展前景：</strong>${career.prospects}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 获取恋爱与人际关系建议
+        function getRelationshipRecommendations(type, dimensions) {
+            const relationships = {
+                'INTJ': {
+                    style: '理性深度的关系建立者',
+                    needs: '需要智力共鸣和独立空间，重视伴侣的智慧和能力',
+                    partner: '适合与理性且有深度的类型建立关系，如INTP、ENTJ、INFJ',
+                    advice: '学习表达情感，关注伴侣情感需求，建立更温暖的情感连接',
+                    social: '在社交中保持真诚但适度开放，选择深度交流而非广泛社交'
+                },
+                'INTP': {
+                    style: '思想探索的关系追求者',
+                    needs: '需要智力刺激和思想自由，重视伴侣的理解和包容',
+                    partner: '适合与开放且支持独立思考的类型建立关系，如ENTP、INFJ、ENFP',
+                    advice: '学习表达情感和承诺，关注关系的实际维护，平衡理想与现实',
+                    social: '在社交中发挥知识优势，通过思想交流建立深度连接'
+                },
+                'ENTJ': {
+                    style: '目标导向的关系建设者',
+                    needs: '需要共同成长和目标一致，重视伴侣的能力和抱负',
+                    partner: '适合与独立且有追求的类型建立关系，如INTJ、ENTP、ESTJ',
+                    advice: '学习倾听和包容，给予伴侣更多自主空间，平衡工作与生活',
+                    social: '在社交中发挥领导才能，但要注意平等交流和尊重差异'
+                },
+                'ENTP': {
+                    style: '创意无限的关系探索者',
+                    needs: '需要思想碰撞和新奇体验，重视伴侣的智慧和幽默',
+                    partner: '适合与开放且富有创意的类型建立关系，如INTP、ENFP、INFJ',
+                    advice: '学习专注和承诺，关注关系的稳定性，平衡冒险与责任',
+                    social: '在社交中发挥魅力，但要注意深度连接的建立和维护'
+                },
+                'INFJ': {
+                    style: '理想主义的关系守护者',
+                    needs: '需要深度连接和价值观共鸣，重视伴侣的理解和真诚',
+                    partner: '适合与敏感且有深度的类型建立关系，如INFP、ENFJ、INTJ',
+                    advice: '学习设定界限，保护自己的情感能量，平衡付出与自我保护',
+                    social: '在社交中发挥洞察力，建立有意义的人际关系网络'
+                },
+                'INFP': {
+                    style: '浪漫理想的关系追求者',
+                    needs: '需要情感深度和价值观认同，重视伴侣的真实和善良',
+                    partner: '适合与温暖且支持梦想的类型建立关系，如ENFJ、ENTP、ENFP',
+                    advice: '学习处理现实问题，平衡理想与现实，建立更稳定的关系基础',
+                    social: '在社交中保持真实自我，通过真诚建立深度人际关系'
+                },
+                'ENFJ': {
+                    style: '温暖关怀的关系促进者',
+                    needs: '需要和谐的人际关系和情感支持，重视互相成长',
+                    partner: '适合与真诚且重视承诺的类型建立关系，如INFP、ISFJ、INFJ',
+                    advice: '在关心他人的同时也要照顾自己的需求，避免过度付出',
+                    social: '发挥天然的人际协调能力，但要注意保持适当的个人空间'
+                },
+                'ENFP': {
+                    style: '热情洋溢的关系探索者',
+                    needs: '需要情感表达和新鲜体验，重视伴侣的理解和支持',
+                    partner: '适合与稳定且欣赏创意的类型建立关系，如INFJ、INTJ、ISTJ',
+                    advice: '学习专注和坚持，平衡自由与责任，建立更稳定的关系',
+                    social: '在社交中发挥热情，但要注意深度连接的维护和培养'
+                },
+                'ISTJ': {
+                    style: '可靠负责的关系维护者',
+                    needs: '需要稳定和可预测的关系，重视伴侣的可靠和忠诚',
+                    partner: '适合与务实且重视传统的类型建立关系，如ESTJ、ISFJ、ESFJ',
+                    advice: '学习表达情感，增加关系中的 spontaneity，平衡责任与乐趣',
+                    social: '在社交中发挥可靠性，通过实际行动建立信任关系'
+                },
+                'ISFJ': {
+                    style: '体贴关怀的关系守护者',
+                    needs: '需要和谐稳定的关系，重视伴侣的感恩和回报',
+                                        partner: '适合与欣赏付出且重视家庭关系的类型建立关系，如ESFJ、ESTJ、ISTJ',
+                    advice: '学习表达自己的需求，设定个人界限，避免过度牺牲自我',
+                    social: '在社交中发挥关怀特质，但要注意平衡付出与自我保护'
+                },
+                'ESTJ': {
+                    style: '务实负责的关系组织者',
+                    needs: '需要明确的关系角色和责任分工，重视伴侣的可靠和效率',
+                    partner: '适合与重视传统且务实的类型建立关系，如ISTJ、ESFJ、ISFJ',
+                    advice: '学习灵活变通，增加情感表达，平衡效率与情感需求',
+                    social: '在社交中发挥组织能力，但要注意包容不同个性风格'
+                },
+                'ESFJ': {
+                    style: '温暖体贴的关系协调者',
+                    needs: '需要和谐亲密的关系，重视伴侣的感恩和社交能力',
+                    partner: '适合与重视人际关系且温暖的类型建立关系，如ISFJ、ESTJ、ENFJ',
+                    advice: '学习接受不完美，减少对他人评价的过度关注，保持真实自我',
+                    social: '在社交中发挥亲和力，建立广泛的社交网络'
+                },
+                'ISTP': {
+                    style: '自由独立的关系探索者',
+                    needs: '需要个人空间和行动自由，重视伴侣的独立和理解',
+                    partner: '适合与给予空间且务实的类型建立关系，如ESTP、ISFP、ENTP',
+                    advice: '学习情感表达和承诺，增加关系中的情感投入',
+                    social: '在社交中保持真实，通过共同兴趣建立连接'
+                },
+                'ISFP': {
+                    style: '敏感体贴的关系艺术家',
+                    needs: '需要和谐美好的关系体验，重视伴侣的真诚和审美',
+                    partner: '适合与欣赏艺术且温柔的类型建立关系，如ESFP、ENFP、ISTP',
+                    advice: '学习表达需求和立场，增强自信，平衡和谐与自我表达',
+                    social: '在社交中发挥艺术气质，通过创意活动建立连接'
+                },
+                'ESTP': {
+                    style: '活力四射的关系冒险者',
+                    needs: '需要刺激和行动自由，重视伴侣的冒险精神和幽默感',
+                    partner: '适合与活力充沛且开放的类型建立关系，如ISTP、ESFP、ENTP',
+                    advice: '学习深度情感连接，增加关系稳定性，平衡冒险与责任',
+                    social: '在社交中发挥魅力，但要注意深度关系的培养'
+                },
+                'ESFP': {
+                    style: '热情活泼的关系享受者',
+                    needs: '需要欢乐和情感表达，重视伴侣的幽默和活力',
+                    partner: '适合与乐观且重视当下的类型建立关系，如ISFP、ESTP、ENFP',
+                    advice: '学习处理严肃问题，增加关系深度，平衡享乐与责任',
+                    social: '在社交中发挥感染力，营造积极快乐的氛围'
+                }
+            };
+            
+            const typeRelationships = relationships[type] || {
+                style: '平衡发展的关系建立者',
+                needs: '需要相互理解和尊重，重视沟通和共同成长',
+                partner: '适合与性格互补且价值观相近的类型建立关系',
+                advice: '持续学习沟通技巧，平衡个人需求与关系需求',
+                social: '在社交中保持真诚，建立多元化的人际网络'
+            };
+            
+            return `
+                <div class="dimension-analysis">
+                    <h4>您的恋爱与人际关系风格</h4>
+                    <p><strong>${typeRelationships.style}</strong> - ${typeRelationships.needs}</p>
+                    
+                    <h4>适合的伴侣类型</h4>
+                    <p>${typeRelationships.partner}。这些类型能够理解您的独特特质，与您形成良好的互补和共鸣。</p>
+                    
+                    <h4>恋爱建议</h4>
+                    <p>${typeRelationships.advice}。在关系中，保持开放的沟通，及时表达您的想法和感受，同时也要用心倾听伴侣的需求。</p>
+                    
+                    <h4>人际关系表现</h4>
+                    <p>${typeRelationships.social}。通过真诚和一致性建立信任，在保持自我的同时，也尊重他人的差异和边界。</p>
+                    
+                    <div class="trait-list">
+                        <div class="trait-item">
+                            <strong>情感表达方式</strong>
+                            <p>${getEmotionalExpression(type)}</p>
+                        </div>
+                        <div class="trait-item">
+                            <strong>冲突处理风格</strong>
+                            <p>${getConflictStyle(type)}</p>
+                        </div>
+                        <div class="trait-item">
+                            <strong>亲密关系需求</strong>
+                            <p>${getIntimacyNeeds(type)}</p>
+                        </div>
+                        <div class="trait-item">
+                            <strong>社交互动特点</strong>
+                            <p>${getSocialInteraction(type)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 获取情感表达方式
+        function getEmotionalExpression(type) {
+            const expressions = {
+                'INTJ': '倾向于通过实际行动和解决问题来表达关心，情感表达较为内敛但深刻',
+                'INTP': '情感表达较为理性，善于通过思想交流和知识分享来建立情感连接',
+                'ENTJ': '情感表达直接务实，倾向于通过成就和支持伴侣目标来表达情感',
+                'ENTP': '情感表达富有创意和幽默感，善于通过思想碰撞和新鲜体验来表达',
+                'INFJ': '情感表达深刻而细腻，重视精神层面的共鸣和情感深度',
+                'INFP': '情感表达真诚而诗意，通过价值观共鸣和理想追求来表达情感',
+                'ENFJ': '情感表达温暖而体贴，善于通过关怀和支持来表达情感',
+                'ENFP': '情感表达热情而丰富，通过创意活动和深度交流来表达',
+                'ISTJ': '情感表达务实而可靠，通过实际行动和忠诚承诺来表达',
+                'ISFJ': '情感表达细腻而体贴，通过日常关怀和实际帮助来表达',
+                'ESTJ': '情感表达直接而务实，通过责任承担和实际支持来表达',
+                'ESFJ': '情感表达温暖而周到，通过社交关怀和情感支持来表达',
+                'ISTP': '情感表达内敛而实际，通过共同活动和实际问题解决来表达',
+                'ISFP': '情感表达敏感而艺术，通过审美体验和创意表达来传递情感',
+                'ESTP': '情感表达直接而活力，通过行动冒险和实际体验来表达',
+                'ESFP': '情感表达热情而外显，通过欢乐分享和情感互动来表达'
+            };
+            return expressions[type] || '情感表达方式多样，能够根据情境和对象调整表达方式';
+        }
+
+        // 获取冲突处理风格
+        function getConflictStyle(type) {
+            const styles = {
+                'INTJ': '倾向于理性分析冲突根源，寻求根本解决方案，可能忽视情感因素',
+                'INTP': '倾向于从多个角度分析冲突，寻求逻辑一致性，可能过度理论化',
+                'ENTJ': '倾向于直接面对冲突，快速做出决策，可能显得过于强势',
+                'ENTP': '倾向于通过辩论探讨冲突，寻求创新解决方案，可能引发更多争论',
+                'INFJ': '倾向于深层理解冲突本质，寻求和谐解决方案，可能回避直接对抗',
+                'INFP': '倾向于从价值观角度理解冲突，寻求道德解决方案，可能过于理想化',
+                'ENFJ': '倾向于调解冲突，关注各方感受，寻求共赢解决方案',
+                'ENFP': '倾向于通过沟通化解冲突，寻求创造性解决方案，可能缺乏坚持',
+                'ISTJ': '倾向于依据规则处理冲突，寻求公平解决方案，可能缺乏灵活性',
+                'ISFJ': '倾向于缓和冲突，维护关系和谐，可能过度妥协',
+                'ESTJ': '倾向于快速解决冲突，依据既定规则，可能忽视个体差异',
+                'ESFJ': '倾向于调解冲突，维护群体和谐，可能过度关注他人感受',
+                'ISTP': '倾向于实际问题解决，保持客观中立，可能显得情感疏离',
+                'ISFP': '倾向于温和化解冲突，关注个体感受，可能回避激烈对抗',
+                'ESTP': '倾向于直接应对冲突，快速采取行动，可能缺乏深入思考',
+                'ESFP': '倾向于缓和冲突气氛，通过幽默化解紧张，可能回避严肃讨论'
+            };
+            return styles[type] || '能够根据具体情况选择合适的冲突处理方式';
+        }
+
+        // 获取亲密关系需求
+        function getIntimacyNeeds(type) {
+            const needs = {
+                'INTJ': '需要智力共鸣和深度理解，重视个人空间和思想自由',
+                'INTP': '需要思想自由和知识分享，重视理解和支持独立思考',
+                'ENTJ': '需要共同成长和目标支持，重视能力和效率的匹配',
+                'ENTP': '需要思想碰撞和新奇体验，重视理解和包容多样性',
+                'INFJ': '需要深度情感连接和价值观共鸣，重视真诚和理解',
+                'INFP': '需要情感深度和价值观认同，重视真实和善良的品质',
+                'ENFJ': '需要情感支持和互相成长，重视承诺和责任感',
+                'ENFP': '需要情感表达和创意分享，重视理解和支持梦想',
+                'ISTJ': '需要稳定可靠的关系基础，重视忠诚和责任感',
+                'ISFJ': '需要和谐温暖的关系环境，重视感恩和回报',
+                'ESTJ': '需要明确的关系结构和分工，重视效率和可靠性',
+                'ESFJ': '需要亲密和谐的关系互动，重视社交认同和支持',
+                'ISTP': '需要个人空间和行动自由，重视理解和尊重独立性',
+                'ISFP': '需要和谐美好的关系体验，重视真诚和审美共鸣',
+                'ESTP': '需要活力和冒险的共享，重视幽默感和行动力',
+                'ESFP': '需要欢乐和情感的互动，重视热情和享受当下'
+            };
+            return needs[type] || '需要相互理解、尊重和支持的平衡关系';
+        }
+
+        // 获取社交互动特点
+        function getSocialInteraction(type) {
+            const interactions = {
+                'INTJ': '选择性社交，偏好深度交流，在专业领域表现自信',
+                'INTP': '思想导向的社交，偏好知识讨论，在学术环境表现自如',
+                'ENTJ': '目标导向的社交，善于组织领导，在正式场合表现突出',
+                'ENTP': '创意导向的社交，善于激发讨论，在多元环境表现活跃',
+                'INFJ': '深度导向的社交，偏好有意义连接，在小团体表现温暖',
+                'INFP': '价值观导向的社交，偏好真诚交流，在友好环境表现开放',
+                'ENFJ': '关系导向的社交，善于协调沟通，在各种场合表现得体',
+                'ENFP': '热情导向的社交，善于带动气氛，在创意环境表现突出',
+                'ISTJ': '务实导向的社交，偏好结构化互动，在熟悉环境表现可靠',
+                'ISFJ': '关怀导向的社交，善于支持他人，在亲密圈子表现温暖',
+                'ESTJ': '组织导向的社交，善于领导团体，在正式场合表现权威',
+                'ESFJ': '和谐导向的社交，善于维系关系，在社交场合表现亲切',
+                'ISTP': '行动导向的社交，偏好实践互动，在活动环境表现自如',
+                'ISFP': '审美导向的社交，偏好创意交流，在艺术环境表现敏感',
+                'ESTP': '活力导向的社交，善于即兴互动，在动态环境表现突出',
+                'ESFP': '欢乐导向的社交，善于娱乐他人，在轻松场合表现迷人'
+            };
+            return interactions[type] || '能够根据社交场合调整互动方式，建立多样化的人际关系';
+        }
+
+        // 获取发展建议
+        function getDevelopmentRecommendations(type, dimensions) {
+            let recommendations = [];
+            
+            // 根据不同类型提供发展建议
+            if (type.includes('I')) {
+                recommendations.push(
+                    '尝试逐步扩展社交圈，练习在小组中表达自己',
+                    '寻找平衡独处和社交的节奏，保持精力充沛',
+                    '培养将内部思考转化为外部表达的能力'
+                );
+            }
+            
+            if (type.includes('E')) {
+                recommendations.push(
+                    '学习享受独处时光，培养内省习惯',
+                    '练习深度倾听，给他人更多表达空间',
+                    '培养专注和深入思考的能力'
+                );
+            }
+            
+            if (type.includes('N')) {
+                recommendations.push(
+                    '练习关注现实细节，提高执行力',
+                    '将创意和想法转化为具体行动计划',
+                    '培养对日常事务的耐心和关注'
+                );
+            }
+            
+            if (type.includes('S')) {
+                recommendations.push(
+                    '尝试从更大格局思考问题',
+                    '培养对未来可能性的想象和规划',
+                    '练习抽象思维和概念化能力'
+                );
+            }
+            
+            if (type.includes('T')) {
+                recommendations.push(
+                    '培养对他人情感的觉察和回应能力',
+                    '学习在决策中考虑人的因素',
+                    '练习表达温暖和共情'
+                );
+            }
+            
+            if (type.includes('F')) {
+                recommendations.push(
+                    '学习在情感决策中融入客观分析',
+                    '培养面对冲突和处理批评的能力',
+                    '练习基于逻辑而非纯粹情感做决定'
+                );
+            }
+            
+            if (type.includes('J')) {
+                recommendations.push(
+                    '尝试更加灵活地应对变化',
+                    '学习欣赏自发性和即兴发挥',
+                    '培养对不确定性的容忍度'
+                );
+            }
+            
+            if (type.includes('P')) {
+                recommendations.push(
+                    '练习制定和坚持计划',
+                    '培养时间管理和组织技能',
+                    '学习在适当的时候做出决定'
+                );
+            }
+            
+            // 添加类型特定的建议
+            const typeSpecificAdvice = {
+                'INTJ': [
+                    '练习表达赞赏和认可他人的贡献',
+                    '培养对他人情感需求的敏感性',
+                    '学习在团队中更好地协作',
+                    '发展更灵活的问题解决方式',
+                    '练习接受不完美和不确定性'
+                ],
+                'INTP': [
+                    '培养设定和完成实际目标的能力',
+                    '学习处理批评和不同意见',
+                    '练习更加直接和坚定地表达自己',
+                    '发展更有效的时间管理技巧',
+                    '练习将理论转化为实践行动'
+                ],
+                'ENTJ': [
+                    '培养耐心倾听他人意见的习惯',
+                    '学习认可和重视他人的情感需求',
+                    '练习更加灵活和包容的领导风格',
+                    '发展更好的工作生活平衡',
+                    '练习接受反馈和批评的开放态度'
+                ],
+                'ENTP': [
+                    '培养坚持完成项目的毅力',
+                    '学习关注细节和实际执行',
+                    '练习更有深度的情感连接',
+                    '发展更稳定的日常习惯',
+                    '练习在辩论中保持建设性态度'
+                ],
+                'INFJ': [
+                    '练习为自己设定健康的界限',
+                    '学习处理现实世界的实际问题',
+                    '培养更直接的沟通方式',
+                    '发展更务实的目标设定能力',
+                    '练习接受不完美的人际关系'
+                ],
+                'INFP': [
+                    '培养设定和完成实际目标的能力',
+                    '学习处理批评和不同意见',
+                    '练习更加直接和坚定地表达自己',
+                    '发展更有效的决策技巧',
+                    '练习在理想和现实之间找到平衡'
+                ],
+                'ENFJ': [
+                    '练习说"不"和保护个人空间',
+                    '学习接受人际关系中的不完美',
+                    '培养更客观的决策能力',
+                    '发展更好的自我关怀习惯',
+                    '练习在帮助他人时保持适度'
+                ],
+                'ENFP': [
+                    '培养完成项目的专注力和毅力',
+                    '学习处理细节和日常事务',
+                    '练习更有结构的时间管理',
+                    '发展更稳定的情感基础',
+                    '练习在热情和理性之间找到平衡'
+                ],
+                'ISTJ': [
+                    '练习更加灵活地应对变化',
+                    '学习表达个人情感和需求',
+                    '培养创新思维和冒险精神',
+                    '发展更好的压力管理技巧',
+                    '练习在规则和人情之间找到平衡'
+                ],
+                'ISFJ': [
+                    '练习为自己设定界限和优先事项',
+                    '学习表达自己的观点和需求',
+                    '培养面对冲突的勇气',
+                    '发展更开放的心态接受变化',
+                    '练习在关怀他人和自我保护间平衡'
+                ],
+                'ESTJ': [
+                    '培养更灵活的问题解决方式',
+                    '学习理解和包容个体差异',
+                    '练习更有同理心的沟通',
+                    '发展更好的倾听技巧',
+                    '练习在效率和人情之间找到平衡'
+                ],
+                'ESFJ': [
+                    '练习接受不同意见和批评',
+                    '学习设定个人界限和优先事项',
+                    '培养更独立的决策能力',
+                    '发展更好的压力应对机制',
+                    '练习在社交需求和自我需求间平衡'
+                ],
+                'ISTP': [
+                    '练习表达情感和建立深度连接',
+                    '学习制定和坚持长期计划',
+                    '培养更好的团队协作能力',
+                    '发展更稳定的日常习惯',
+                    '练习在独立和依赖间找到平衡'
+                ],
+                'ISFP': [
+                    '练习更加坚定地表达自己',
+                    '学习处理冲突和不同意见',
+                    '培养更好的规划和组织能力',
+                    '发展更理性的决策方式',
+                    '练习在感性和理性间找到平衡'
+                ],
+                'ESTP': [
+                    '培养更深度的思考和反思习惯',
+                    '学习考虑长期后果和影响',
+                    '练习更有耐心的沟通方式',
+                    '发展更稳定的情感基础',
+                    '练习在冒险和谨慎间找到平衡'
+                ],
+                'ESFP': [
+                    '培养完成长期项目的毅力',
+                    '学习处理严肃和复杂问题',
+                    '练习更有深度的情感表达',
+                    '发展更好的时间管理技巧',
+                    '练习在享乐和责任间找到平衡'
+                ]
+            };
+            
+            if (typeSpecificAdvice[type]) {
+                recommendations = recommendations.concat(typeSpecificAdvice[type]);
+            }
+            
+            return `
+                <div class="dimension-analysis">
+                    <h4>个人成长与发展建议</h4>
+                    <p>基于您的人格特质，以下建议将帮助您实现更好的个人发展和生活平衡：</p>
+                    
+                    <div class="trait-list">
+                        ${recommendations.map(rec => `
+                            <div class="trait-item">
+                                <p>${rec}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <h4>持续发展策略</h4>
+                    <div class="recommendation">
+                        <div class="rec-icon">📚</div>
+                        <div class="rec-content">
+                            <h4>学习与成长</h4>
+                            <p>${getLearningStrategy(type)}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation">
+                        <div class="rec-icon">⚖️</div>
+                        <div class="rec-content">
+                            <h4>工作生活平衡</h4>
+                            <p>${getBalanceStrategy(type)}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation">
+                        <div class="rec-icon">🤝</div>
+                        <div class="rec-content">
+                            <h4>人际关系建设</h4>
+                            <p>${getRelationshipStrategy(type)}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 获取学习策略
+        function getLearningStrategy(type) {
+            const strategies = {
+                'INTJ': '专注于深度专业知识积累，同时拓展跨领域知识，建立知识网络',
+                'INTP': '保持好奇心的同时，建立系统化学习框架，将知识转化为实践',
+                'ENTJ': '在专业领域深耕的同时，学习软技能和团队管理，提升领导力',
+                'ENTP': '在广泛兴趣中寻找专注点，建立专业知识体系，提升执行力',
+                'INFJ': '结合理想与现实，学习实用技能，将愿景转化为具体行动',
+                'INFP': '在追求理想的同时，学习实际技能，建立可实现的目标体系',
+                'ENFJ': '在帮助他人的同时，关注自我成长，学习专业知识和边界设定',
+                'ENFP': '在探索多样性的同时，选择重点领域深度学习，建立专业深度',
+                'ISTJ': '在保持专业性的同时，学习创新思维，适应快速变化的环境',
+                'ISFJ': '在提供支持的同时，学习自我表达，建立个人专业品牌',
+                'ESTJ': '在追求效率的同时，学习灵活变通，适应多元化工作环境',
+                'ESFJ': '在维系关系的同时，学习独立决策，建立个人专业能力',
+                'ISTP': '在实践操作的同时，学习理论知识，建立更完整的技能体系',
+                'ISFP': '在艺术表达的同时，学习商业知识，将创意转化为价值',
+                'ESTP': '在行动实践的同时，学习战略思维，提升长期规划能力',
+                'ESFP': '在享受当下的同时，学习长期规划，建立持续性发展路径'
+            };
+            return strategies[type] || '建立持续学习习惯，平衡深度与广度，将知识转化为实际能力';
+        }
+
+        // 获取平衡策略
+        function getBalanceStrategy(type) {
+            const strategies = {
+                'INTJ': '设定明确的工作界限，培养休闲爱好，学习放松和享受当下',
+                'INTP': '建立规律的生活节奏，平衡思考时间与实际行动，培养身体健康习惯',
+                'ENTJ': '学习放慢节奏，培养非工作兴趣，重视人际关系和情感生活',
+                'ENTP': '在探索新事物的同时，建立稳定基础，平衡冒险与安全',
+                'INFJ': '在帮助他人的同时，重视自我关怀，建立健康的能量管理机制',
+                'INFP': '在追求理想的同时，关注现实需求，建立可实现的生活目标',
+                'ENFJ': '在照顾他人的同时，设定个人界限，确保自己的需求得到满足',
+                'ENFP': '在追求多样性的同时，建立重点领域，平衡广度与深度',
+                'ISTJ': '在保持规律的同时，尝试新体验，平衡稳定与变化',
+                'ISFJ': '在关怀他人的同时，重视自我需求，学习说"不"的艺术',
+                'ESTJ': '在追求效率的同时，学习放松，平衡工作与休闲',
+                'ESFJ': '在社交活动的同时，保留独处时间，平衡外部认可与内心满足',
+                'ISTP': '在追求自由的同时，建立承诺，平衡独立与连接',
+                'ISFP': '在艺术创作的同时，关注实际生活，平衡理想与现实',
+                'ESTP': '在享受冒险的同时，建立稳定基础，平衡刺激与安全',
+                'ESFP': '在社交享乐的同时，培养深度兴趣，平衡广度与深度'
+            };
+            return strategies[type] || '建立健康的生活节奏，平衡工作与休闲，关注身心健康';
+        }
+
+        // 获取人际关系建设策略
+        function getRelationshipStrategy(type) {
+            const strategies = {
+                'INTJ': '学习表达欣赏和情感，培养更深层次的人际连接，重视关系质量',
+                'INTP': '练习情感表达，学习建立和维护长期关系，重视人际网络建设',
+                'ENTJ': '培养倾听技巧，学习理解不同观点，建立更包容的人际关系',
+                'ENTP': '在思想交流的同时，学习情感连接，建立更稳定的人际关系',
+                'INFJ': '在深度连接的同时，学习设定界限，保护个人情感能量',
+                'INFP': '在真诚表达的同时，学习处理冲突，建立更坚韧的人际关系',
+                'ENFJ': '在帮助他人的同时，学习接受帮助，建立更平衡的互惠关系',
+                'ENFP': '在广泛交友的同时，培养深度关系，建立更持久的人际连接',
+                'ISTJ': '在可靠尽责的同时，学习情感表达，建立更温暖的人际关系',
+                'ISFJ': '在关怀他人的同时，学习表达需求，建立更平等的人际关系',
+                'ESTJ': '在组织领导的同时，学习包容差异，建立更和谐的人际环境',
+                'ESFJ': '在维系关系的同时，学习独立判断，建立更真实的人际连接',
+                'ISTP': '在保持独立的同时，学习情感投入，建立更亲密的人际关系',
+                'ISFP': '在艺术表达的同时，学习直接沟通，建立更清晰的人际界限',
+                'ESTP': '在活力社交的同时，学习深度交流，建立更有意义的人际关系',
+                'ESFP': '在欢乐互动的同时，学习严肃对话，建立更全面的人际连接'
+            };
+            return strategies[type] || '建立真诚的人际关系，平衡给予与接受，培养深度连接';
+        }
+
+        // 事件监听器
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化测试
+            initTest();
+            
+            // 绑定按钮事件
+            startTestBtn.addEventListener('click', () => showSection(1));
+            next1Btn.addEventListener('click', () => showSection(2));
+            next2Btn.addEventListener('click', () => showSection(3));
+            prev2Btn.addEventListener('click', () => showSection(1));
+            prev3Btn.addEventListener('click', () => showSection(2));
+            
+            submitBtn.addEventListener('click', () => {
+                showResults();
+                showSection(4);
+            });
+            
+            restartBtn.addEventListener('click', () => {
+                // 清除答案
+                Object.keys(answers).forEach(section => {
+                    answers[section] = answers[section].map(() => null);
+                });
+                
+                // 清除本地存储
+                localStorage.removeItem('mbtiTestAnswers');
+                
+                // 清除UI选择
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // 回到欢迎页
+                showSection(0);
+                updateProgressBar();
+                updateButtonStates();
+            });
+        });
+    </script>
+</body>
+</html>
